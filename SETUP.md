@@ -30,7 +30,38 @@ After signing in you will be returned to the notebook where we can start running
 
 6. Now this part is very important for training we need instance_images these are the images of the subject/style you wish to train. This notebook includes smartcrop but if it doesn't work I highly recommended cropping your images down to 512x512 this size for training to avoid any unexpected results, an easy method of doing this is using a website like https://www.birme.net/
 
-once your images are resized you will need to rename them all to the same unique identifier this will be how you call upon your style/subject in stable diffusion after the training , an easy way to rename all your files on Windows is to select all the ones you need to rename then hit F2 and rename to whatever you want the token to be this should rename all files to token (1) token (2) and so on. For me I will be using shrk for shrek. It is best to use a word that isn't a real word for the identifier. All images should be the in same format (e.g .jpg, .jpeg, .png etc). Use a variety of different images preferably in  a variety of different lighting situations (mostly close ups (face/shoulders), then some mid shots, few full body shots).
+once your images are resized you will need to rename them all to the same unique identifier this will be how you call upon your style/subject in stable diffusion after the training , an easy way to rename all your files on Windows is to select all the ones you need to rename then hit F2 and rename to whatever you want the token to be this should rename all files to token (1) token (2) and so on. For me I will be using shrk for shrek. It is best to use a word that isn't a real word for the identifier. All images should be the in same format (e.g .jpg, .jpeg, .png etc). Use a variety of different images preferably in  a variety of different lighting situations (mostly close ups (face/shoulders), then some mid shots, few full body shots). 
+
+Additional Options:
+
+**Remove_existing_instance_images:** If you already uploaded some images, but want to remove them to run the cell and upload other images again, then that’s what Remove_existing_instance_images is for. If you want to keep the previously uploaded images, then uncheck that box.
+
+**IMAGES_FOLDER_OPTIONAL:** If you have a folder on your Google Drive that already contains your images, then just provide the path to it and then run the cell, instead of uploading the images from your computer.
+
+**Crop_images:** Check this if you haven’t already cropped them yourself. They’ll be cropped in squares, and you can set the crop size yourself. It’s left to 512 by default because 512 x 512 px is the usual image dimension used.
+
+### Choosing Images
+
+When choosing images, it’s recommended to keep the following in mind to get the best results:
+
+* Upload a variety of images of your subject. If you’re uploading images of a person, try something like 70% close-ups, 20% from the chest up, 10% full body, so Stable Diffusion also gets some idea of the rest of the subject and not only the face.
+Try to change things up as much as possible in each picture. This means:
+
+* Varying the body pose
+
+* Taking pictures on different days, in different lighting conditions, and with different backgrounds
+
+* Showing a variety of expressions and emotions
+
+* When generating new images, whatever you capture will be over-represented. For example, if you take multiple pictures with the same green field behind you, it’s likely that the generated images of you will also contain the green field, even if you want a dystopic background. This can apply to anything, like jewelry, clothes, or even people in the background. If you want to avoid seeing that element in your generated image, make sure not to repeat it in every shot. On the other hand, if you want it in the generated images, make sure it’s in your pictures more often.
+
+* It’s recommended that you provide 10 images of what you’d like to train the A.I on to get great results, when training on faces.
+
+**A note on training multiple subjects:**
+
+Training multiple subjects of the same gender on the same model is very likely to lead to blending between them. You may notice Sandman having one eye a bit different, which he “inherits” from Aemond’s eyepatch.
+To mitigate blending of multiple subjects, the author of the notebook recommended using UNet_Learning_Rate: 2e-6 instead of the default 5e-6. However, he recommends training a subject on a separate model to get the best results.
+
 
 ![208595856-2e806936-92e8-4781-ad4b-52aac1fe2ec8](https://user-images.githubusercontent.com/121518935/221380551-34a0c7d5-4295-485e-a1b1-30ec5ae2a211.jpg)
 
@@ -46,13 +77,40 @@ Once completed your next option is to upload concept images these images will be
 
 **IN THIS STEP YOU NEED TO TUNE HYPERPARAMETERS. SEE THE CRASH COURSE (TUTORIAL) ON TUNING HYPERPARAMETERS FOR MORE DETAILS.**
 
-This is where the magic happens first off I recommend just reading through what Ben has written for the explanation of each section.
 
-Starting at the Unet I usually set this low to start with maybe 1000-1500 it's quite hard to overtrain the unet so starting low is good you can always come back and retrain it more for your desired result.
 
-The text_encoder is really finicky and can be frustrating to mess around with if you overtrain on your first run you'll have to retrain the model all together Ben's 350 default is a really good starting point (for a style maybe try starting at 150 and test the model to see if it needs a little more training)
+The **text_encoder** is really finicky and can be frustrating to mess around with if you overtrain on your first run you'll have to retrain the model all together the 350 default is a really good starting point (for a style maybe try starting at 150 and test the model to see if it needs a little more training)
 
-The concept_text_encoder is a recent addition to the notebook again read Ben's brief explanation about it and just test from there if you have any findings to share start a discussion thread :)
+The **concept_text_encoder** is a recent addition to the notebook again read Ben's brief explanation about it and just test from there if you have any findings to share start a discussion thread :)
+
+You most likely won’t have to touch these options if this is your first time, but we’ll still explain them just in case:
+
+**Resume_Training**: You’ll check this box if you want to continue training the model after you’ve tested it.
+UNet_Training_Steps: These are the training steps (also referred to as iterations or epochs) that the model undergoes during the training process. Each step involves passing images through the model, computing the loss, and updating the model’s weights to improve its performance.
+
+**UNet** is a popular neural network architecture that Stable Diffusion uses to identify the different components within an image. A neural network architecture is like the blueprint that tells the computer how to connect all its different parts so it can learn how to draw the lines correctly.
+
+SETTINGS
+
+**UNet_Learning_Rate**: The learning rate is how quickly a model learns.
+
+**Text_Encoder_Training_Steps**: The training steps for the text encoder. [
+
+**Text_Encoder_Concept_Training_Steps**: This is if you’re using concept images. 
+
+**Text_Encoder_Learning_Rate**: The learning rate for the text encoder. 
+
+**External_Captions**: To use external captions for images just write a .txt file with the same name as the corresponding image, and upload the .txt files along with the images. 
+
+**Style_Training**: This is for when you’re training styles. I’m not sure what different it makes yet. Will update when I do.
+Resolution: The resolution of the images you’re training the model on. I have only tested with 512px.
+
+**Save_Checkpoint_Every_n_Steps**: This option enables you to save the fine-tuned model at different points during the training. This is useful if you suspect that the number of steps you’ve set is too many, and it will overtrain Stable Diffusion. Overtraining is where the model will end up generating almost exactly the pictures you gave it, which means it won’t generate original work.
+
+**Save_Checkpoint_Every**: the model will save the model each X steps you set. If you set it to 500 it will save it at 500, then 1000, then 1500 and so on.
+
+**Start_saving_from_step**: this is the minimum amount of steps from which DreamBooth will start to save the model.
+Disconnect_after_training: You may want to leave it to train the model and forget about it. Google Colab free might not let you use a GPU for the rest of the day if you use it for too long, and Colab Pro uses up units. If you know you won’t be around when it’s done training, then best check this box.
 
 Once all your settings are in hit the play button and wait for the training to complete.
 
