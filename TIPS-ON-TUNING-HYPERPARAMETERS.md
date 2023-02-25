@@ -1,5 +1,7 @@
 ### TIPS ON TUNING HYPERPARAMETERS
 
+NOTE: THIS GUIDE IS SAFE FOR WORK (SFW). IT CONTAINS NO ADULT CONTENT.
+
 In experiments to analyze the effect of different settings in TraumaCentre. This post presents our findings and some tips to improve your results when fine-tuning the A.I.
 
 Before we start, please be aware that this method should never be used for malicious purposes, to generate harm in any way, or to impersonate people without their knowledge. Models trained with it are still bound by the [CreativeML Open RAIL-M license](https://huggingface.co/spaces/CompVis/stable-diffusion-license) that governs distribution of Stable Diffusion models.
