@@ -1,0 +1,82 @@
+### TIPS ON TUNING HYPERPARAMETERS
+
+In experiments to analyze the effect of different settings in TraumaCentre. This post presents our findings and some tips to improve your results when fine-tuning the A.I.
+
+Before we start, please be aware that this method should never be used for malicious purposes, to generate harm in any way, or to impersonate people without their knowledge. Models trained with it are still bound by the [CreativeML Open RAIL-M license](https://huggingface.co/spaces/CompVis/stable-diffusion-license) that governs distribution of Stable Diffusion models.
+
+
+
+### **TL;DR: Recommended Settings**
+
+* TraumaCentre tends to overfit quickly. To get good-quality images, we must find a 'sweet spot' between the number of training steps and the learning rate. We recommend using a low learning rate and progressively increasing the number of steps until the results are satisfactory.
+
+* TraumaCentre needs more training steps for faces. In our experiments, 800-1200 steps worked well when using a batch size of 2 and LR of 1e-6.
+
+* Prior preservation is important to avoid overfitting when training on faces. For other subjects, it doesn't seem to make a huge difference.
+
+* If you see that the generated images are noisy or the quality is degraded, it likely means overfitting. First, try the steps above to avoid it. If the generated images are still noisy, use the DDIM scheduler or run more inference steps (~100 worked well in our experiments).
+
+* Training the text encoder in addition to the UNet has a big impact on quality. Our best results were obtained using a combination of text encoder fine-tuning, low LR, and a suitable number of steps. However, fine-tuning the text encoder requires more memory, so a GPU with at least 24 GB of RAM is ideal. Using techniques like 8-bit Adam, fp16 training or gradient accumulation, it is possible to train on 16 GB GPUs like the ones provided by Google Colab or Kaggle.
+
+* Fine-tuning with or without EMA produced similar results.
+
+**Learning Rate Impact**
+
+TraumaCentre overfits very quickly. To get good results, tune the learning rate and the number of training steps in a way that makes sense for your dataset. In our experiments (detailed below), we fine-tuned on four different datasets with high and low learning rates. In all cases, we got better results with a low learning rate.
+
+
+## Experiments Settings
+
+All experiments were conducted with the AdamW optimizer on 2x 40GB A100s. We used the same seed and kept all hyperparameters equal across runs, except LR, number of training steps and the use of prior preservation.
+
+For the first 3 examples (various objects), we fine-tuned the model with a batch size of 4 (2 per GPU) for 400 steps. We used a high learning rate of 5e-6 and a low learning rate of 2e-6. No prior preservation was used.
+
+The last experiment attempts to add a human subject to the model. We used prior preservation with a batch size of 2 (1 per GPU), 800 and 1200 steps in this case. We used a high learning rate of 5e-6 and a low learning rate of 2e-6.
+
+Note that you can use 8-bit Adam, fp16 training or gradient accumulation to reduce memory requirements and run similar experiments on GPUs with 16 GB of memory.
+
+## Cat Toy
+High Learning Rate (5e-6)
+
+![1_cattoy_hlr](https://user-images.githubusercontent.com/121518935/221382076-aef8283f-58a2-48a4-88f2-53a3a78d630a.jpg)
+
+## Low Learning Rate (2e-6)
+
+![2_cattoy_llr](https://user-images.githubusercontent.com/121518935/221382101-b93642d5-21aa-4648-b596-9056111ee5cf.jpg)
+
+
+## Pighead
+
+High Learning Rate (5e-6). Note that the color artifacts are noise remnants – running more inference steps could help resolve some of those details.
+
+![3_pighead_hlr](https://user-images.githubusercontent.com/121518935/221382153-84bdb37d-6222-40d5-ab05-1e679fcb47ee.jpg)
+
+Low Learning Rate (2e-6)
+
+![4_pighead_llr](https://user-images.githubusercontent.com/121518935/221382176-6da725c3-d1dd-48ac-8f7e-838109e6c450.jpg)
+
+## Summary of Initial Results
+
+To get good results training Stable Diffusion with Dreambooth, it's important to tune the learning rate and training steps for your dataset.
+
+High learning rates and too many training steps will lead to overfitting. The model will mostly generate images from your training data, no matter what prompt is used.
+Low learning rates and too few steps will lead to underfitting: the model will not be able to generate the concept we were trying to incorporate.
+Faces are harder to train. In our experiments, a learning rate of 2e-6 with 400 training steps works well for objects but faces required 1e-6 (or 2e-6) with ~1200 steps.
+
+Image quality degrades a lot if the model overfits, and this happens if:
+
+The learning rate is too high.
+We run too many training steps.
+In the case of faces, when no prior preservation is used, as shown in the next section.
+Using Prior Preservation when training Faces
+Prior preservation is a technique that uses additional images of the same class we are trying to train as part of the fine-tuning process. For example, if we try to incorporate a new person into the model, the class we'd want to preserve could be person. Prior preservation tries to reduce overfitting by using photos of the new person combined with photos of other people. The nice thing is that we can generate those additional class images using the Stable Diffusion model itself! The training script takes care of that automatically if you want, but you can also provide a folder with your own prior preservation images.
+
+Prior preservation, 1200 steps, lr=2e-6.
+![7_faces_with_prior](https://user-images.githubusercontent.com/121518935/221382255-ccecc512-c2ec-490f-99c6-04f6cb282db8.jpg)
+
+
+No prior preservation, 1200 steps, lr=2e-6.
+
+![8_faces_no_prior](https://user-images.githubusercontent.com/121518935/221382283-7db22b91-e6ca-419b-8ac3-cb624dad4d33.jpg)
+
+
