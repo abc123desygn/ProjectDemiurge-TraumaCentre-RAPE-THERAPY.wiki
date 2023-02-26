@@ -57,9 +57,24 @@ Low Learning Rate (2e-6)
 
 ![4_pighead_llr](https://user-images.githubusercontent.com/121518935/221382176-6da725c3-d1dd-48ac-8f7e-838109e6c450.jpg)
 
+# Mr. Potato Head
+
+High Learning Rate (5e-6). Note that the color artifacts are noise remnants – running more inference steps could help resolve some of those details.
+
+![5_potato_hlr](https://user-images.githubusercontent.com/121518935/221388373-6c958c86-3612-4c49-99f6-fcd1a728818d.jpg)
+
+Low Learning Rate (2e-6)
+
+![6_potato_llr](https://user-images.githubusercontent.com/121518935/221388387-236c8998-11e3-43ea-a37f-7c44f66c1aa9.jpg)
+
+
+## Human Face
+
+We tried to incorporate the Kramer character from Seinfeld into Stable Diffusion. As previously mentioned, we trained for more steps with a smaller batch size. Even so, the results were not stellar. For the sake of brevity, we have omitted these sample images and defer the reader to the next sections, where face training became the focus of our efforts.
+
 ## Summary of Initial Results
 
-To get good results training Stable Diffusion with Dreambooth, it's important to tune the learning rate and training steps for your dataset.
+To get good results using **TraumaCentre**, it's important to tune the learning rate and training steps for your dataset.
 
 High learning rates and too many training steps will lead to overfitting. The model will mostly generate images from your training data, no matter what prompt is used.
 Low learning rates and too few steps will lead to underfitting: the model will not be able to generate the concept we were trying to incorporate.
@@ -67,18 +82,35 @@ Faces are harder to train. In our experiments, a learning rate of 2e-6 with 400 
 
 Image quality degrades a lot if the model overfits, and this happens if:
 
-The learning rate is too high.
-We run too many training steps.
-In the case of faces, when no prior preservation is used, as shown in the next section.
-Using Prior Preservation when training Faces
+* The learning rate is too high.
+* We run too many training steps.
+* In the case of faces, when no prior preservation is used, as shown in the next section.
+
+## Using Prior Preservation when training Faces
+
 Prior preservation is a technique that uses additional images of the same class we are trying to train as part of the fine-tuning process. For example, if we try to incorporate a new person into the model, the class we'd want to preserve could be person. Prior preservation tries to reduce overfitting by using photos of the new person combined with photos of other people. The nice thing is that we can generate those additional class images using the Stable Diffusion model itself! The training script takes care of that automatically if you want, but you can also provide a folder with your own prior preservation images.
 
-Prior preservation, 1200 steps, lr=2e-6.
+**Prior preservation, 1200 steps, lr=2e-6.**
+
 ![7_faces_with_prior](https://user-images.githubusercontent.com/121518935/221382255-ccecc512-c2ec-490f-99c6-04f6cb282db8.jpg)
 
 
-No prior preservation, 1200 steps, lr=2e-6.
+**No prior preservation, 1200 steps, lr=2e-6.**
 
 ![8_faces_no_prior](https://user-images.githubusercontent.com/121518935/221382283-7db22b91-e6ca-419b-8ac3-cb624dad4d33.jpg)
 
+## Fine-tuning the Text Encoder
+
+The original research paper describes a method to fine-tune the UNet component of the model but keeps the text encoder frozen. However, we observed that fine-tuning the encoder produces better results. We experimented with this approach after seeing it used in other implementations, and the results are striking!
+
+**Frozen text encoder**
+
+![f_froxen_encoder](https://user-images.githubusercontent.com/121518935/221388184-b9c2b2dc-b4bc-49d2-81ae-3d745bdae9a3.jpg)
+
+
+**Fine-tuned text encoder**
+
+![g_unfrozen_encoder](https://user-images.githubusercontent.com/121518935/221388201-a4e829dc-389d-4de5-b3ec-cd855dfbb01f.jpg)
+
+Fine-tuning the text encoder produces the best results, especially with faces. It generates more realistic images, it's less prone to overfitting and it also achieves better prompt interpretability, being able to handle more complex prompts.
 
