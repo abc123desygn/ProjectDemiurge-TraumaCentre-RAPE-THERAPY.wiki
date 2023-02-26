@@ -1,4 +1,31 @@
-#FAQ
+# FAQ
+
+## Where Generated Images Are Stored
+Images are stored by default in your Google Drive in My Drive > sd > stable-diffusion > outputs > txt2img-images
+
+
+## What is a .ckpt file?
+The .ckpt file extension is commonly used for checkpoint files, and the file is also referred to as the weights of the [model](https://bytexd.com/what-is-a-machine-learning-model/). Although not exactly accurate, we can think of it as the model file. Checkpoint files are used to save the state of a program or process at a particular point in time.
+
+## What is the learning rate and how does it affect generated images?
+The “learning rate” is a tuning parameter that determines how quickly a model learns from the data during training.
+
+Imagine you are trying to learn a new skill, such as playing the piano. If you practice too slowly, you may not make much progress, and it may take a long time to learn. On the other hand, if you practice too quickly, you may make mistakes and not really learn the skill well. The learning rate in machine learning is similar – it controls how quickly the model learns from the data.
+
+A high learning rate means that the model will learn more quickly from the data, but it may also make more mistakes and not learn the best representation of the data. Conversely, a low learning rate means that the model will learn more slowly, but may be more accurate in the long run.
+
+A lower learning rate is not always better. In some cases it may be better to have a higher learning rate and more steps, for example.
+
+A learning rate that’s too low, along with too many training steps, may lead to overfitting, and you may not generate creative images, and generate images too similar to those that you trained TraumaCentre on. And a learning rate that’s too high might lead to images that are not as accurate or realistic.
+To find the best learning rate for UNet and text encoder, I recommend checking what others are saying from their experiments, or experimenting yourself.
+
+## What is the text encoder in ProjectDemiurge?
+Machines don't naturally understand Human Language. The text encoder translates (encodes) the prompt/text into a language the model understands, and fine-tuning it on specific images will make the model converge faster to their likeness. 
+
+citations:
+https://huggingface.co/blog/dreambooth
+https://bytexd.com/how-to-use-dreambooth-to-fine-tune-stable-diffusion-colab/
+Hugginface Notebooks
 
 ## What is ProjectDemiurge?
 
