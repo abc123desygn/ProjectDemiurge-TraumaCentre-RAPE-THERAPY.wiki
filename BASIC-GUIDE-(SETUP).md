@@ -17,12 +17,16 @@ NOTE: FOR THIS WIKI THE SUBJECT USED TO TRAIN THE A.I WILL BE SHREK.
 
 After signing in you will be returned to the notebook where we can start running our next cells.
 
-3. (run the cell) INSTALL DEPENDENCIES: After gdrive mounting you will run the Dependencies cell
+## 3. (run the cell) INSTALL DEPENDENCIES. 
+After gdrive mounting you will run the Dependencies cell
 
-4. (run the cell) INSTALL DEPENDENCIES 2.
+## 4. (run the cell) INSTALL DEPENDENCIES 2.
+Skip this cell if you are loading a previous session that contains a trained model. If you want to load a previous a session enter the session name in the next cell (CREATE/LOAD SESSION).
 
 
-5. Time to create a session, the session name (**Session_Name**) can be anything you want as you only use it to load previously trained models to retrain/use. If you use a previous **Session_Name** that session will be loaded. If you use a new **Session_Name** a new session will be created.  I usually just name it the same as my **instance token**. If you use **Session_Name** leave **Session_Link_optional** blank and vice versa. Use **Session_Link_optional** only if you want to use a Session stored on a Google Drive that isn't the Google Drive connected to the runtime in **step 1**. Run the cell after you input the session name.
+
+## 5. CREATE/LOAD SESSION
+Time to create a session, the session name (**Session_Name**) can be anything you want as you only use it to load previously trained models to retrain/use. If you use a previous **Session_Name** that session will be loaded. If you use a new **Session_Name** a new session will be created.  I usually just name it the same as my **instance token**. If you use **Session_Name** leave **Session_Link_optional** blank and vice versa. Use **Session_Link_optional** only if you want to use a Session stored on a Google Drive that isn't the Google Drive connected to the runtime in **step 1**. Run the cell after you input the session name.
 
 
 
@@ -40,17 +44,11 @@ Important: Don’t use spaces in the session name. Instead, use _ or -.
 
 
 
-6. Now this part is very important for training we need instance_images these are the images of the subject/style you wish to train. This notebook includes smartcrop but if it doesn't work I highly recommended cropping your images down to 512x512 this size for training to avoid any unexpected results, an easy method of doing this is using a website like https://www.birme.net/
+## 6. UPLOAD IMAGES
+Now this part is very important for training we need instance_images these are the images of the subject/style you wish to train. This notebook includes smartcrop but if it doesn't work I highly recommended cropping your images down to 512x512 this size for training to avoid any unexpected results, an easy method of doing this is using a website like https://www.birme.net/
 
 once your images are resized you will need to rename them all to the same unique identifier this will be how you call upon your style/subject in stable diffusion after the training , an easy way to rename all your files on Windows is to select all the ones you need to rename then hit F2 and rename to whatever you want the token to be this should rename all files to token (1) token (2) and so on. For me I will be using shrk for shrek. It is best to use a word that isn't a real word for the identifier. All images should be the in same format (e.g .jpg, .jpeg, .png etc). Use a variety of different images preferably in  a variety of different lighting situations (mostly close ups (face/shoulders), then some mid shots, few full body shots). 
 
-Additional Options:
-
-**Remove_existing_instance_images:** If you already uploaded some images, but want to remove them to run the cell and upload other images again, then that’s what Remove_existing_instance_images is for. If you want to keep the previously uploaded images, then uncheck that box.
-
-**IMAGES_FOLDER_OPTIONAL:** If you have a folder on your Google Drive that already contains your images, then just provide the path to it and then run the cell, instead of uploading the images from your computer.
-
-**Crop_images:** Check this if you haven’t already cropped them yourself. They’ll be cropped in squares, and you can set the crop size yourself. It’s left to 512 by default because 512 x 512 px is the usual image dimension used.
 
 ### Choosing Images
 
@@ -69,10 +67,19 @@ Try to change things up as much as possible in each picture. This means:
 
 * It’s recommended that you provide 10 images of what you’d like to train the A.I on to get great results, when training on faces.
 
+**Additional Options:**
+
+
+**Remove_existing_instance_images:** If you already uploaded some images, but want to remove them to run the cell and upload other images again, then that’s what Remove_existing_instance_images is for. If you want to keep the previously uploaded images, then uncheck that box.
+
+**IMAGES_FOLDER_OPTIONAL:** If you have a folder on your Google Drive that already contains your images, then just provide the path to it and then run the cell, instead of uploading the images from your computer.
+
+**Crop_images:** Check this if you haven’t already cropped them yourself. They’ll be cropped in squares, and you can set the crop size yourself. It’s left to 512 by default because 512 x 512 px is the usual image dimension used.
+
 **A note on training multiple subjects:**
 
-Training multiple subjects of the same gender on the same model is very likely to lead to blending between them. You may notice Sandman having one eye a bit different, which he “inherits” from Aemond’s eyepatch.
-To mitigate blending of multiple subjects, the author of the notebook recommended using UNet_Learning_Rate: 2e-6 instead of the default 5e-6. However, he recommends training a subject on a separate model to get the best results.
+Training multiple subjects of the same gender on the same model is may lead to blending between them. 
+To mitigate blending of multiple subjects, it may help using UNet_Learning_Rate: 2e-6 instead of the default 5e-6. However. It is recommended that training a subject on a separate model may give better results.
 
 
 ![208595856-2e806936-92e8-4781-ad4b-52aac1fe2ec8](https://user-images.githubusercontent.com/121518935/221380551-34a0c7d5-4295-485e-a1b1-30ec5ae2a211.jpg)
@@ -85,7 +92,7 @@ Now we should be ready to upload our instance images to do so just hit play on t
 Once completed your next option is to upload concept images these images will be used as heavy regularisation and should be similar to what you are training on to help the model create images of your trained subject in many different poses or backgrounds that aren't in the instance images essentially helping to not overfit your model.
 
 
-7. ### TRAINING A.I TO RECOGNIZE SUJECT
+## 7. TRAINING A.I TO RECOGNIZE SUJECT
 
 **IN THIS STEP YOU NEED TO TUNE HYPERPARAMETERS. SEE THE CRASH COURSE (TUTORIAL) ON TUNING HYPERPARAMETERS FOR MORE DETAILS.**
 
@@ -130,7 +137,10 @@ Once all your settings are in hit the play button and wait for the training to c
 
 Once completed it will convert into a ckpt that can be found in your gdrive under fast-dreambooth/Sessions/shrk but we don't need to go there.
 
+## 8. LAUNCH USER INTERFACE
 In the next cell "Test the trained model" you have the option to load a previous session by naming it or load a custom ckpt from a gdrive directory but if you just finished a training session it will default load that newly trained model so no need to mess with those settings.
+
+
 
 ![208640096-747e85dc-aa65-4a8e-bea4-3b7440e1f3f0](https://user-images.githubusercontent.com/121518935/221379373-5051ec77-2861-4e52-8829-0aa80660b607.jpg)
 
