@@ -149,7 +149,7 @@ If you have just fine-tuned the model for the first time, and want to test your 
 
 **Previous_Session**. Since I’m assuming this is our first time, you can leave this empty.
 
-Use_Custom_Path: If you have a model you want to load that’s in some folder in your Google Drive, then check Use_Custom_Path and after you run the cell, you’ll see a field to provide the path to your model.
+**Use_Custom_Path**: If you have a model you want to load that’s in some folder in your Google Drive, then check Use_Custom_Path and after you run the cell, you’ll see a field to provide the path to your model.
 You can leave Use_localtunnel unchecked. This is how our link will be generated for us to access the Stable Diffusion WebUI. When unchecked, it uses the servers of [Gradio.app](https://gradio.app/) to generate an URL, like you’re seeing in the screenshot above. If it’s checked, then it uses a service called [localtunnel](https://loca.lt/). We have both these options available in case one of them doesn’t work.
 
 When you run the cell, it will take about 5 minutes to launch the User Interface to be ready to use. When it’s done, you’ll see some URLs like https://31767n39-6e5b-46fe.gradio.live when Use_localtunnel is left unchecked, and https://fancy-spies-punch-34-150-175-108.loca.lt when leaving it’s checked.
@@ -189,3 +189,7 @@ To find the best learning rate for UNet and text encoder, I recommend checking w
 
 ## What is the text encoder in ProjectDemiurge?
 Machines don't naturally understand Human Language. The text encoder translates (encodes) the prompt/text into a language the model understands, and fine-tuning it on specific images will make the model converge faster to their likeness. 
+
+citations:
+https://huggingface.co/blog/dreambooth
+https://bytexd.com/how-to-use-dreambooth-to-fine-tune-stable-diffusion-colab/
