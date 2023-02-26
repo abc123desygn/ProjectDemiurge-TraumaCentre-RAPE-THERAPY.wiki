@@ -73,7 +73,7 @@ Now we should be ready to upload our instance images to do so just hit play on t
 Once completed your next option is to upload concept images these images will be used as heavy regularisation and should be similar to what you are training on to help the model create images of your trained subject in many different poses or backgrounds that aren't in the instance images essentially helping to not overfit your model.
 
 
-7. ### LET THE TRAINING BEGIN
+7. ### TRAINING A.I TO RECOGNIZE SUJECT
 
 **IN THIS STEP YOU NEED TO TUNE HYPERPARAMETERS. SEE THE CRASH COURSE (TUTORIAL) ON TUNING HYPERPARAMETERS FOR MORE DETAILS.**
 
