@@ -6,7 +6,7 @@ The requirements to run this SOFTWARE are quite high so we will be using Colabor
 
 NOTE: FOR THIS WIKI THE SUBJECT USED TO TRAIN THE A.I WILL BE SHREK.
 
-### STEPS TO USING TRAUMA CENTER:
+## STEPS TO USING TRAUMA CENTER:
 
 1. OPEN NOTEBOOK AND CONNECT TO THE RUNTIME.
 
@@ -21,8 +21,19 @@ After signing in you will be returned to the notebook where we can start running
 4. (run the cell) INSTALL DEPENDENCIES 2.
 
 
-5. Time to create a session, the session name (**Session_Name**) can be anything you want as you only use it to load previously trained models to retrain/use I usually just name it the same as my instance token. If you use **Session_Name** leave **Session_Link_optional** blank and vice versa. Use **Session_Link_optional** only if you want to use a Session stored on a Google Drive that isn't the Google Drive connected to the runtime in **step 1**.
+5. Time to create a session, the session name (**Session_Name**) can be anything you want as you only use it to load previously trained models to retrain/use. If you use a previous **Session_Name** that session will be loaded. If you use a new **Session_Name** a new session will be created.  I usually just name it the same as my **instance token**. If you use **Session_Name** leave **Session_Link_optional** blank and vice versa. Use **Session_Link_optional** only if you want to use a Session stored on a Google Drive that isn't the Google Drive connected to the runtime in **step 1**. Run the cell after you input the session name.
 
+
+
+Important: Don’t use spaces in the session name. Instead, use _ or -.
+
+**EXAMPLE 1**
+
+
+![Create-Load-Session](https://user-images.githubusercontent.com/121518935/221430495-071cce5c-bb90-4923-aed1-470108471aac.png)
+
+
+**EXAMPLE 2**
 
 ![208593518-538167d1-6072-4acd-9b98-cc697a83d59a](https://user-images.githubusercontent.com/121518935/221379815-6d1edbee-8e36-4dff-be12-fc49bef47af9.jpg)
 
