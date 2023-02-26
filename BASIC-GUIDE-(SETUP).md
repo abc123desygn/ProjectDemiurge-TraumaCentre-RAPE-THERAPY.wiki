@@ -105,7 +105,8 @@ The **concept_text_encoder** is a recent addition to the notebook again read Ben
 You most likely won’t have to touch these options if this is your first time, but we’ll still explain them just in case:
 
 **Resume_Training**: You’ll check this box if you want to continue training the model after you’ve tested it.
-UNet_Training_Steps: These are the training steps (also referred to as iterations or epochs) that the model undergoes during the training process. Each step involves passing images through the model, computing the loss, and updating the model’s weights to improve its performance.
+
+**UNet_Training_Steps**: These are the training steps (also referred to as iterations or epochs) that the model undergoes during the training process. Each step involves passing images through the model, computing the loss, and updating the model’s weights to improve its performance.
 
 **UNet** is a popular neural network architecture that Stable Diffusion uses to identify the different components within an image. A neural network architecture is like the blueprint that tells the computer how to connect all its different parts so it can learn how to draw the lines correctly.
 
@@ -140,6 +141,21 @@ Once completed it will convert into a ckpt that can be found in your gdrive unde
 ## 8. LAUNCH USER INTERFACE
 In the next cell "Test the trained model" you have the option to load a previous session by naming it or load a custom ckpt from a gdrive directory but if you just finished a training session it will default load that newly trained model so no need to mess with those settings.
 
+We have a few options:
+
+If you have just fine-tuned the model for the first time, and want to test your newly created model, then just run the Test the trained model cell. No need to fill out anything.
+
+**Previous_Session**: If you have previously fine-tuned a different Stable Diffusion model that you want to test, then insert the 
+
+**Previous_Session**. Since I’m assuming this is our first time, you can leave this empty.
+
+Use_Custom_Path: If you have a model you want to load that’s in some folder in your Google Drive, then check Use_Custom_Path and after you run the cell, you’ll see a field to provide the path to your model.
+You can leave Use_localtunnel unchecked. This is how our link will be generated for us to access the Stable Diffusion WebUI. When unchecked, it uses the servers of [Gradio.app](https://gradio.app/) to generate an URL, like you’re seeing in the screenshot above. If it’s checked, then it uses a service called [localtunnel](https://loca.lt/). We have both these options available in case one of them doesn’t work.
+
+When you run the cell, it will take about 5 minutes to launch the User Interface to be ready to use. When it’s done, you’ll see some URLs like https://31767n39-6e5b-46fe.gradio.live when Use_localtunnel is left unchecked, and https://fancy-spies-punch-34-150-175-108.loca.lt when leaving it’s checked.
+
+Click it, and then you can start using Stable Diffusion to generate our images. The user interface will open in a new tab, and you can start generating images right away.
+
 
 
 ![208640096-747e85dc-aa65-4a8e-bea4-3b7440e1f3f0](https://user-images.githubusercontent.com/121518935/221379373-5051ec77-2861-4e52-8829-0aa80660b607.jpg)
@@ -150,3 +166,26 @@ At this point you're pretty much there you should have your trained model loaded
 
 NOTE: THE LINK TO THE USER INTERFACE MAY BE DIFFERENT FOR EACH SESSION. 
 
+# 9. FAQ
+
+## Where Generated Images Are Stored
+Images are stored by default in your Google Drive in My Drive > sd > stable-diffusion > outputs > txt2img-images
+
+
+## What is a .ckpt file?
+The .ckpt file extension is commonly used for checkpoint files, and the file is also referred to as the weights of the [model](https://bytexd.com/what-is-a-machine-learning-model/). Although not exactly accurate, we can think of it as the model file. Checkpoint files are used to save the state of a program or process at a particular point in time.
+
+## What is the learning rate and how does it affect generated images?
+The “learning rate” is a tuning parameter that determines how quickly a model learns from the data during training.
+
+Imagine you are trying to learn a new skill, such as playing the piano. If you practice too slowly, you may not make much progress, and it may take a long time to learn. On the other hand, if you practice too quickly, you may make mistakes and not really learn the skill well. The learning rate in machine learning is similar – it controls how quickly the model learns from the data.
+
+A high learning rate means that the model will learn more quickly from the data, but it may also make more mistakes and not learn the best representation of the data. Conversely, a low learning rate means that the model will learn more slowly, but may be more accurate in the long run.
+
+A lower learning rate is not always better. In some cases it may be better to have a higher learning rate and more steps, for example.
+
+A learning rate that’s too low, along with too many training steps, may lead to overfitting, and you may not generate creative images, and generate images too similar to those that you trained TraumaCentre on. And a learning rate that’s too high might lead to images that are not as accurate or realistic.
+To find the best learning rate for UNet and text encoder, I recommend checking what others are saying from their experiments, or experimenting yourself.
+
+## What is the text encoder in ProjectDemiurge?
+Machines don't naturally understand Human Language. The text encoder translates (encodes) the prompt/text into a language the model understands, and fine-tuning it on specific images will make the model converge faster to their likeness. 
