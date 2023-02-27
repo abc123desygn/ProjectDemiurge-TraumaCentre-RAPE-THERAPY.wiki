@@ -1,31 +1,5 @@
 # FAQ
 
-## Where Generated Images Are Stored
-Images are stored by default in your Google Drive in My Drive > sd > stable-diffusion > outputs > txt2img-images
-
-
-## What is a .ckpt file?
-The .ckpt file extension is commonly used for checkpoint files, and the file is also referred to as the weights of the [model](https://bytexd.com/what-is-a-machine-learning-model/). Although not exactly accurate, we can think of it as the model file. Checkpoint files are used to save the state of a program or process at a particular point in time.
-
-## What is the learning rate and how does it affect generated images?
-The “learning rate” is a tuning parameter that determines how quickly a model learns from the data during training.
-
-Imagine you are trying to learn a new skill, such as playing the piano. If you practice too slowly, you may not make much progress, and it may take a long time to learn. On the other hand, if you practice too quickly, you may make mistakes and not really learn the skill well. The learning rate in machine learning is similar – it controls how quickly the model learns from the data.
-
-A high learning rate means that the model will learn more quickly from the data, but it may also make more mistakes and not learn the best representation of the data. Conversely, a low learning rate means that the model will learn more slowly, but may be more accurate in the long run.
-
-A lower learning rate is not always better. In some cases it may be better to have a higher learning rate and more steps, for example.
-
-A learning rate that’s too low, along with too many training steps, may lead to overfitting, and you may not generate creative images, and generate images too similar to those that you trained TraumaCentre on. And a learning rate that’s too high might lead to images that are not as accurate or realistic.
-To find the best learning rate for UNet and text encoder, I recommend checking what others are saying from their experiments, or experimenting yourself.
-
-## What is the text encoder in ProjectDemiurge?
-Machines don't naturally understand Human Language. The text encoder translates (encodes) the prompt/text into a language the model understands, and fine-tuning it on specific images will make the model converge faster to their likeness. 
-
-citations:
-https://huggingface.co/blog/dreambooth
-https://bytexd.com/how-to-use-dreambooth-to-fine-tune-stable-diffusion-colab/
-Hugginface Notebooks
 
 ## What is ProjectDemiurge?
 
@@ -96,4 +70,95 @@ For more information, we recommend looking into [Elucidating the Design Space of
 
 The *denoising* process is repeated *ca.* 50 times to step-by-step retrieve better latent image representations.
 Once complete, the latent image representation is decoded by the decoder part of the variational auto encoder.
+
+
+## Where Generated Images Are Stored
+Images are stored by default in your Google Drive in My Drive > sd > stable-diffusion > outputs > txt2img-images
+
+
+## What is a .ckpt file?
+The .ckpt file extension is commonly used for checkpoint files, and the file is also referred to as the weights of the [model](https://bytexd.com/what-is-a-machine-learning-model/). Although not exactly accurate, we can think of it as the model file. Checkpoint files are used to save the state of a program or process at a particular point in time.
+
+## What is the text encoder in ProjectDemiurge?
+Machines don't naturally understand Human Language. The text encoder translates (encodes) the prompt/text into a language the model understands, and fine-tuning it on specific images will make the model converge faster to their likeness. 
+
+
+
+===================================
+
+# HYPERPARMETER DEFINITIONS:
+
+## What is a hyperparameter?
+
+## Fundamentals
+
+The variables that you or a hyperparameter tuning service adjust during successive runs of training a model. For example, [learning rate](https://developers.google.com/machine-learning/glossary/#learning_rate) is a hyperparameter. You could set the learning rate to 0.01 before one training session. If you determine that 0.01 is too high, you could perhaps set the learning rate to 0.003 for the next training session.
+
+In contrast, [parameters](https://developers.google.com/machine-learning/glossary/#parameter) are the various [weights](https://developers.google.com/machine-learning/glossary/#weight) and [bias](https://developers.google.com/machine-learning/glossary/#bias) that the model learns during training.
+
+## What is the learning rate and how does it affect generated images?
+
+## Fundamentals
+
+A floating-point number that tells the [gradient descent](https://developers.google.com/machine-learning/glossary/#gradient_descent) algorithm how strongly to adjust weights and biases on each [iteration](https://developers.google.com/machine-learning/glossary/#iteration). For example, a learning rate of 0.3 would adjust weights and biases three times more powerfully than a learning rate of 0.1.
+
+Learning rate is a key [hyperparameter](https://developers.google.com/machine-learning/glossary/#hyperparameter). If you set the learning rate too low, training will take too long. If you set the learning rate too high, gradient descent often has trouble reaching [convergence](https://developers.google.com/machine-learning/glossary/#convergence).
+
+The “learning rate” is a tuning parameter that determines how quickly a model learns from the data during training.
+
+Imagine you are trying to learn a new skill, such as playing the piano. If you practice too slowly, you may not make much progress, and it may take a long time to learn. On the other hand, if you practice too quickly, you may make mistakes and not really learn the skill well. The learning rate in machine learning is similar – it controls how quickly the model learns from the data.
+
+A high learning rate means that the model will learn more quickly from the data, but it may also make more mistakes and not learn the best representation of the data. Conversely, a low learning rate means that the model will learn more slowly, but may be more accurate in the long run.
+
+A lower learning rate is not always better. In some cases it may be better to have a higher learning rate and more steps, for example.
+
+A learning rate that’s too low, along with too many training steps, may lead to overfitting, and you may not generate creative images, and generate images too similar to those that you trained TraumaCentre on. And a learning rate that’s too high might lead to images that are not as accurate or realistic.
+To find the best learning rate for UNet and text encoder, I recommend checking what others are saying from their experiments, or experimenting yourself.
+
+
+## What is an epoch?
+### Fundamentals
+A full training pass over the entire [training set](https://developers.google.com/machine-learning/glossary/#training_set) such that each [example](https://developers.google.com/machine-learning/glossary/#example) has been processed once.
+
+An epoch represents N/[batch size](https://developers.google.com/machine-learning/glossary/#batch_size) training [iterations](https://developers.google.com/machine-learning/glossary/#iteration), where N is the total number of examples.
+
+For instance, suppose the following:
+
+The dataset consists of 1,000 examples.
+The batch size is 50 examples.
+Therefore, a single epoch requires 20 iterations:
+
+
+1 epoch = (N/batch size) = (1,000 / 50) = 20 iterations
+
+
+## What is an Iteration
+
+### Fundamentals
+
+A single update of a [model's](https://developers.google.com/machine-learning/glossary/#model) parameters—the model's [weights](https://developers.google.com/machine-learning/glossary/#weight) and [biases](https://developers.google.com/machine-learning/glossary/#bias)—during [training](https://developers.google.com/machine-learning/glossary/#training). The [batch size](https://developers.google.com/machine-learning/glossary/#batch_size) determines how many examples the model processes in a single iteration. For instance, if the batch size is 20, then the model processes 20 examples before adjusting the parameters.
+
+When training a [neural network](https://developers.google.com/machine-learning/glossary/#neural_network), a single iteration involves the following two passes:
+
+A forward pass to evaluate loss on a single batch.
+A backward pass ([backpropagation](https://developers.google.com/machine-learning/glossary/#backpropagation)) to adjust the model's parameters based on the loss and the learning rate.
+
+## What is the batch size
+
+### Fundamentals
+The number of [examples](https://developers.google.com/machine-learning/glossary/#example) in a [batch](https://developers.google.com/machine-learning/glossary/#batch). For instance, if the batch size is 100, then the model processes 100 examples per [iteration](https://developers.google.com/machine-learning/glossary/#iteration).
+
+
+
+
+
+citations:
+
+https://huggingface.co/blog/dreambooth
+
+https://bytexd.com/
+
+Hugginface Notebooks
+
+Google Educational Notebooks
 
