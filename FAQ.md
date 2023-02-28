@@ -73,7 +73,8 @@ Once complete, the latent image representation is decoded by the decoder part of
 
 
 ## Where Generated Images Are Stored
-Images are stored by default in your Google Drive in My Drive > sd > stable-diffusion > outputs > txt2img-images
+* Generated Images are stored by default in your Google Drive in My Drive > sd > stable-diffusion > outputs > txt2img-images
+* Even the pictures of yourself that you upload are stored on your Google Drive. You store all of your sensitive information.
 
 
 ## What is a .ckpt file?
