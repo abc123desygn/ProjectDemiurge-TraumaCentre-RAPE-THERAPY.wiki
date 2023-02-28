@@ -45,7 +45,9 @@ Important: Don’t use spaces in the session name. Instead, use _ or -.
 
 
 ## 6. UPLOAD IMAGES
-Now this part is very important for training we need instance_images these are the images of the subject/style you wish to train. This notebook includes smartcrop but if it doesn't work I highly recommended cropping your images down to 512x512 this size for training to avoid any unexpected results, an easy method of doing this is using a website like https://www.birme.net/
+Now this part is very important for training we need instance_images these are the images of the subject/style you wish to train. Instance images are custom images that represents the specific concept for ProjectDemiurge training. You should collect high quality images based on your use cases.
+
+This notebook includes smartcrop but if it doesn't work I highly recommended cropping your images down to 512x512 this size for training to avoid any unexpected results, an easy method of doing this is using a website like https://www.birme.net/
 
 once your images are resized you will need to rename them all to the same unique identifier this will be how you call upon your style/subject in stable diffusion after the training , an easy way to rename all your files on Windows is to select all the ones you need to rename then hit F2 and rename to whatever you want the token to be this should rename all files to token (1) token (2) and so on. For me I will be using shrk for shrek. It is best to use a word that isn't a real word for the identifier. All images should be the in same format (e.g .jpg, .jpeg, .png etc). Use a variety of different images preferably in  a variety of different lighting situations (mostly close ups (face/shoulders), then some mid shots, few full body shots). 
 
@@ -94,7 +96,10 @@ Now we should be ready to upload our instance images to do so just hit play on t
 Once completed your next option is to upload concept images these images will be used as heavy regularisation and should be similar to what you are training on to help the model create images of your trained subject in many different poses or backgrounds that aren't in the instance images essentially helping to not overfit your model.
 
 
-## 7. TRAINING A.I TO RECOGNIZE SUJECT
+## 7. CONCEPT IMAGES
+Concept images are like **class images** but during training they are treated as instance images without including the identifier and trained only to the text encoder to help with diversity and variety. Concept images are essentially like class images but during training they are treated as instance images without including the identifier and trained only to the text encoder to help with diversity and variety. Class images are Regularization images for **prior-preservation loss** to prevent overfitting. To learn more about prior-preservation loss (with examples) see the section on TIPS FOR TUNING HYPERPARAMETERS.
+
+## 8. TRAINING A.I TO RECOGNIZE SUJECT
 
 **IN THIS STEP YOU NEED TO TUNE HYPERPARAMETERS. SEE THE CRASH COURSE (TUTORIAL) ON TUNING HYPERPARAMETERS FOR MORE DETAILS.**
 
