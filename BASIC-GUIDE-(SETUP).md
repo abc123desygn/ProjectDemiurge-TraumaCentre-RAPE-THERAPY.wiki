@@ -67,6 +67,8 @@ Try to change things up as much as possible in each picture. This means:
 
 * It’s recommended that you provide 10 images of what you’d like to train the A.I on to get great results, when training on faces.
 
+* Using old images from around the same time will result in the subject looking younger (the age the were in the old pictures) in the generated images.
+
 **Additional Options:**
 
 
