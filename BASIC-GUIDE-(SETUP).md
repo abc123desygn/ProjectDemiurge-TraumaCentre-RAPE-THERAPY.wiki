@@ -8,24 +8,34 @@ NOTE: FOR THIS WIKI THE SUBJECT USED TO TRAIN THE A.I WILL BE SHREK.
 
 # STEPS TO USING TRAUMA CENTER:
 
-## 1. OPEN NOTEBOOK AND CONNECT TO THE RUNTIME.
+## 1.1 OPEN NOTEBOOK AND CONNECT TO THE RUNTIME. RUN THE FIRST CELL (INSTRUCTIONS). 
 
-## 2. RUN THE FIRST CELL 
-(MOUNT GOOGLE DRIVE). You will be asked to sign in with your Google account. YOUR GOOGLE DRIVE WILL BE USED TO STORE THE IMAGES YOU UPLOAD AS WELL AS THE FILE THAT WILL BE USED TO GENERATE IMAGES OF THE SUBJECT. AFTER TRAINING THE A.I ON A SUBJECT YOU CAN SAVE THIS FILE TO DO FURTHER TRAINING OR TO GENERATE MORE IMAGES. TO LOAD A PREVIOUS SESSION ENTER THE SESSION NAME IN THE CREATE/LOAD SESSION CELL.
+Running this cell will generate the instructions if they aren't already printed. This is an optional cell.
 
-![208588423-5b0957c7-bbb6-4e9d-9148-0ee75ecc2225](https://user-images.githubusercontent.com/121518935/221379607-e81ba57f-6606-4571-95e9-cc8890f7df46.jpg)
+<img width="1179" alt="Screenshot 2023-02-28 at 5 37 27 PM" src="https://user-images.githubusercontent.com/121518935/221986745-d54e5b9b-f5ad-4feb-bef9-a16c7da05ecc.png">
+
+
+## 1.2 RUN THE NEXT CELL (MOUNT GOOGLE DRIVE). 
+You will be asked to sign in with your Google account. YOUR GOOGLE DRIVE WILL BE USED TO STORE THE IMAGES YOU UPLOAD AS WELL AS THE FILE THAT WILL BE USED TO GENERATE IMAGES OF THE SUBJECT. AFTER TRAINING THE A.I ON A SUBJECT YOU CAN SAVE THIS FILE TO DO FURTHER TRAINING OR TO GENERATE MORE IMAGES. TO LOAD A PREVIOUS SESSION ENTER THE SESSION NAME IN THE CREATE/LOAD SESSION CELL.
+
+<img width="1123" alt="Screenshot 2023-02-28 at 5 37 49 PM" src="https://user-images.githubusercontent.com/121518935/221987179-b6b4dbf2-4bbf-49f4-b12a-58444ef82ecd.png">
+
+
 
 After signing in you will be returned to the notebook where we can start running our next cells.
 
-## 3. (run the cell) INSTALL DEPENDENCIES. 
+## 2. (run the cell) INSTALL DEPENDENCIES 1. 
 After gdrive mounting you will run the Dependencies cell
 
-## 4. (run the cell) INSTALL DEPENDENCIES 2.
+## 3. (run the cell) INSTALL DEPENDENCIES 2.
 Skip this cell if you are loading a previous session that contains a trained model. If you want to load a previous a session enter the session name in the next cell (CREATE/LOAD SESSION).
 
+## 4. (run the cell) CONVERSION.
+
+## 5. (run the cell) INSTALL DEPENDENCIES 3.
 
 
-## 5. CREATE/LOAD SESSION
+## 6. CREATE/LOAD SESSION
 Time to create a session, the session name (**Session_Name**) can be anything you want as you only use it to load previously trained models to retrain/use. If you use a previous **Session_Name** that session will be loaded. If you use a new **Session_Name** a new session will be created.  I usually just name it the same as my **instance token**. If you use **Session_Name** leave **Session_Link_optional** blank and vice versa. Use **Session_Link_optional** only if you want to use a Session stored on a Google Drive that isn't the Google Drive connected to the runtime in **step 1**. Run the cell after you input the session name.
 
 
@@ -34,8 +44,8 @@ Important: Don’t use spaces in the session name. Instead, use _ or -.
 
 **EXAMPLE 1**
 
+<img width="1157" alt="Screenshot 2023-02-28 at 5 59 35 PM" src="https://user-images.githubusercontent.com/121518935/221991206-f279b0f2-6ac7-461d-8d57-794a40df36bd.png">
 
-![Create-Load-Session](https://user-images.githubusercontent.com/121518935/221430495-071cce5c-bb90-4923-aed1-470108471aac.png)
 
 
 **EXAMPLE 2**
@@ -44,7 +54,10 @@ Important: Don’t use spaces in the session name. Instead, use _ or -.
 
 
 
-## 6. UPLOAD IMAGES
+## 7. UPLOAD IMAGES
+
+### UPLOAD INSTANCE IMAGES
+
 Now this part is very important for training we need instance_images these are the images of the subject/style you wish to train. Instance images are custom images that represents the specific concept for ProjectDemiurge training. You should collect high quality images based on your use cases.
 
 This notebook includes smartcrop but if it doesn't work I highly recommended cropping your images down to 512x512 this size for training to avoid any unexpected results, an easy method of doing this is using a website like https://www.birme.net/
@@ -96,7 +109,7 @@ Now we should be ready to upload our instance images to do so just hit play on t
 Once completed your next option is to upload concept images these images will be used as heavy regularisation and should be similar to what you are training on to help the model create images of your trained subject in many different poses or backgrounds that aren't in the instance images essentially helping to not overfit your model.
 
 
-## 7. CONCEPT IMAGES
+### UPLOAD CONCEPT IMAGES (OPTIONAL)
 Concept images are like **class images** but during training they are treated as instance images without including the identifier and trained only to the text encoder to help with diversity and variety. Concept images are essentially like class images but during training they are treated as instance images without including the identifier and trained only to the text encoder to help with diversity and variety. Class images are Regularization images for **prior-preservation loss** to prevent overfitting. To learn more about prior-preservation loss (with examples) see the section on TIPS FOR TUNING HYPERPARAMETERS.
 
 ## 8. TRAINING A.I TO RECOGNIZE SUJECT
@@ -145,7 +158,7 @@ Once all your settings are in hit the play button and wait for the training to c
 
 Once completed it will convert into a ckpt that can be found in your gdrive under fast-dreambooth/Sessions/shrk but we don't need to go there.
 
-## 8. LAUNCH USER INTERFACE
+## 9. LAUNCH USER INTERFACE (TO GENERATE IMAGES).
 In the next cell "Test the trained model" you have the option to load a previous session by naming it or load a custom ckpt from a gdrive directory but if you just finished a training session it will default load that newly trained model so no need to mess with those settings.
 
 We have a few options:
@@ -172,4 +185,8 @@ With the use_gradio_server option you will see two URL I usually use the public 
 At this point you're pretty much there you should have your trained model loaded into the USER INTERFACE now it's time to get testing, try just asking it to generate your token at first. Now you can generate your images with your subject.
 
 NOTE: THE LINK TO THE USER INTERFACE MAY BE DIFFERENT FOR EACH SESSION. 
+
+## 10. CLEAR FREE SPACE ON YOUR GOOGLE DRIVE (OPTIONAL).
+Here you can delete Sessions you no longer want on your Google Drive.
+
 
