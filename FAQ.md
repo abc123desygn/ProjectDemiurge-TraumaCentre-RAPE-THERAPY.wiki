@@ -171,17 +171,5 @@ The number of [examples](https://developers.google.com/machine-learning/glossary
 
 
 
-citations:
 
-https://medium.com/
-
-https://huggingface.co/blog/dreambooth
-
-https://bytexd.com/
-
-Hugginface Notebooks
-
-Hugginface Blog
-
-Google Educational Notebooks
 
