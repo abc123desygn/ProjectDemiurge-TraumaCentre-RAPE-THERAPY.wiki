@@ -89,6 +89,16 @@ Machines don't naturally understand Human Language. The text encoder translates 
 
 # HYPERPARMETER DEFINITIONS:
 
+## How Training works:
+
+The system recalculates the model's loss value and adjusts the model's weights and bias after each **iteration**.  Each **iteration** is the span in which the system processes one batch. For example, if the **batch size** is 6, then the system recalculates the model's loss value and adjusts the model's weights and bias after processing every 6 examples.  
+
+One **epoch** spans sufficient **iterations** to process every example in the dataset. For example, if the **batch size** is 12, then each **epoch** lasts one **iteration**. However, if the **batch size** is 6, then each **epoch** consumes two **iterations**.  
+
+It is tempting to simply set the **batch size** to the number of examples in the dataset. However, the model might actually train faster on smaller **batches**. Conversely, very small **batches** might not contain enough information to help the model converge. 
+
+
+
 ## What is a hyperparameter?
 
 ## Fundamentals
@@ -151,15 +161,21 @@ The number of [examples](https://developers.google.com/machine-learning/glossary
 
 
 
+***
+
 
 
 citations:
+
+https://medium.com/
 
 https://huggingface.co/blog/dreambooth
 
 https://bytexd.com/
 
 Hugginface Notebooks
+
+Hugginface Blog
 
 Google Educational Notebooks
 
