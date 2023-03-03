@@ -78,7 +78,13 @@ Once complete, the latent image representation is decoded by the decoder part of
 
 
 ## What is a .ckpt file?
-The .ckpt file extension is commonly used for checkpoint files, and the file is also referred to as the weights of the [model](https://bytexd.com/what-is-a-machine-learning-model/). Although not exactly accurate, we can think of it as the model file. Checkpoint files are used to save the state of a program or process at a particular point in time.
+The .ckpt file extension is commonly used for checkpoint files, and the file is also referred to as the weights of the [model](https://bytexd.com/what-is-a-machine-learning-model/) as it contains the weights and biases of the model. Although not exactly accurate, we can think of it as the model file. Checkpoint files are used to save the state of a program or process at a particular point in time.
+
+When it’s done, you should find your model in your Google Drive. This should be My Drive > Fast-DreamBooth > Sessions > Your_Session_Name.
+
+![ckpt img](https://user-images.githubusercontent.com/121518935/222834741-cca28ae3-51dc-4ebc-95fe-696d7f83d439.png)
+
+
 
 ## What is the text encoder in ProjectDemiurge?
 Machines don't naturally understand Human Language. The text encoder translates (encodes) the prompt/text into a language the model understands, and fine-tuning it on specific images will make the model converge faster to their likeness. 
