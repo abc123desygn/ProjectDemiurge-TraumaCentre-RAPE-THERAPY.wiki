@@ -12,14 +12,17 @@ NOTE: FOR THIS WIKI THE SUBJECT USED TO TRAIN THE A.I WILL BE SHREK.
 
 Running this cell will generate the instructions if they aren't already printed. This is an optional cell.
 
-<img width="1179" alt="Screenshot 2023-02-28 at 5 37 27 PM" src="https://user-images.githubusercontent.com/121518935/221986745-d54e5b9b-f5ad-4feb-bef9-a16c7da05ecc.png">
+<img width="1243" alt="Screenshot 2023-03-03 at 9 36 48 PM" src="https://user-images.githubusercontent.com/121518935/222868823-9f40ea94-c5ff-4ea5-baad-f7cf603a638f.png">
+
+
+
 
 
 ## 1.2 RUN THE NEXT CELL (MOUNT GOOGLE DRIVE). 
 You will be asked to sign in with your Google account. YOUR GOOGLE DRIVE WILL BE USED TO STORE THE IMAGES YOU UPLOAD AS WELL AS THE FILE THAT WILL BE USED TO GENERATE IMAGES OF THE SUBJECT. AFTER TRAINING THE A.I ON A SUBJECT YOU CAN SAVE THIS FILE TO DO FURTHER TRAINING OR TO GENERATE MORE IMAGES. TO LOAD A PREVIOUS SESSION ENTER THE SESSION NAME IN THE CREATE/LOAD SESSION CELL.
 
-<img width="1123" alt="Screenshot 2023-02-28 at 5 37 49 PM" src="https://user-images.githubusercontent.com/121518935/221987179-b6b4dbf2-4bbf-49f4-b12a-58444ef82ecd.png">
 
+<img width="1246" alt="Screenshot 2023-03-03 at 9 37 10 PM" src="https://user-images.githubusercontent.com/121518935/222868893-14acbe60-54d3-433f-bb74-4d24f9ce2fb6.png">
 
 
 After signing in you will be returned to the notebook where we can start running our next cells.
@@ -44,8 +47,8 @@ Important: Don’t use spaces in the session name. Instead, use _ or -.
 
 **EXAMPLE 1**
 
-<img width="1157" alt="Screenshot 2023-02-28 at 5 59 35 PM" src="https://user-images.githubusercontent.com/121518935/221991206-f279b0f2-6ac7-461d-8d57-794a40df36bd.png">
 
+<img width="1242" alt="Screenshot 2023-03-03 at 9 43 46 PM" src="https://user-images.githubusercontent.com/121518935/222869063-6d2cb022-ebc0-4348-b0f4-0d2aa9fbe572.png">
 
 
 **EXAMPLE 2**
@@ -56,7 +59,10 @@ Important: Don’t use spaces in the session name. Instead, use _ or -.
 
 ## 7. UPLOAD IMAGES
 
-### UPLOAD INSTANCE IMAGES
+### A) UPLOAD INSTANCE IMAGES
+
+<img width="1249" alt="Screenshot 2023-03-03 at 9 38 08 PM" src="https://user-images.githubusercontent.com/121518935/222869643-71f7f371-0406-45e5-a77a-98bcb7fba47c.png">
+
 
 Now this part is very important for training we need instance_images these are the images of the subject/style you wish to train. Instance images are custom images that represents the specific concept for ProjectDemiurge training. You should collect high quality images based on your use cases.
 
@@ -108,11 +114,41 @@ Now we should be ready to upload our instance images to do so just hit play on t
 
 Once completed your next option is to upload concept images these images will be used as heavy regularisation and should be similar to what you are training on to help the model create images of your trained subject in many different poses or backgrounds that aren't in the instance images essentially helping to not overfit your model.
 
+## B) CAPTIONS
+Opens a tool to manually create captions or edit existing captions of the instance images.
 
-### UPLOAD CONCEPT IMAGES (OPTIONAL)
+* For each training image, create a text file with the same filename (e.g. "train1.jpg" > "train1.txt")
+
+* Describe each training image manually — don't use automatic captioning via CLIP/BLIP
+
+* Describe the content of each training image in great detail — don't describe the style
+
+* My images mostly contained faces, and I mostly used this template:
+
+* * a [closeup?] of a [emotional expression] [race] [young / old / X year old] [man / woman / etc.],
+
+* * with [hair style and color] and [makeup style],
+
+* * wearing [clothing type and color]
+
+* * while [standing / sitting / etc.] near [prominent nearby objects],
+
+* * [outside / inside] with [blurry?] [objects / color ] in the background,
+
+* * in [time period]
+
+For example: "a surprised caucasian 30 year old woman, with short brown hair and red lipstick, wearing a pink shawl and white shirt, while standing outside, with a ground and a house in the background, in the 1950s"
+
+* Use the instance prompt "keyword [filewords]" and the class prompt "[filewords]"
+
+
+### C) UPLOAD CONCEPT IMAGES FOR REGULARIZATION (OPTIONAL)
 Concept images are like **class images** but during training they are treated as instance images without including the identifier and trained only to the text encoder to help with diversity and variety. Concept images are essentially like class images but during training they are treated as instance images without including the identifier and trained only to the text encoder to help with diversity and variety. Class images are Regularization images for **prior-preservation loss** to prevent overfitting. To learn more about prior-preservation loss (with examples) see the section on TIPS FOR TUNING HYPERPARAMETERS.
 
 ## 8. TRAINING A.I TO RECOGNIZE SUJECT
+
+<img width="1244" alt="Screenshot 2023-03-03 at 9 38 25 PM" src="https://user-images.githubusercontent.com/121518935/222869150-0ca2404c-1d72-4d6b-b77e-469beaa3c66a.png">
+
 
 **IN THIS STEP YOU NEED TO TUNE HYPERPARAMETERS. SEE THE CRASH COURSE (TUTORIAL) ON TUNING HYPERPARAMETERS FOR MORE DETAILS.**
 
