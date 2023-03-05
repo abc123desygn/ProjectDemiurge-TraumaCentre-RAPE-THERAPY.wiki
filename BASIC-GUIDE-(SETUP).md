@@ -1,8 +1,12 @@
 **Welcome to the ProjectDemiurge-TraumaCentre-RAPE-THERAPY wiki!**
 
+
+# INTRO
+
+### GOOGLE COLAB
 The document you will be using is not a static web page, but an interactive environment called a Colab notebook that lets you write and execute code.
 
-The requirements to run this SOFTWARE are quite high so we will be using Colaboratory. Colab notebooks execute code on Google's high end cloud servers, meaning you can leverage the power of Google hardware, including GPUs and TPUs, regardless of the power of your machine. All you need is a browser. You can also use this notebook to set up TRAUMA CENTRE locally instead of on the cloud. Colab runtimes are also ephemeral (meaning everything you installed/put on the system gets erased each and every time you disconnect and delete a session), but your data will be saved to your Google drive.
+The requirements to run this SOFTWARE are quite high so we will be using Colaboratory. Colab notebooks execute code on Google's high end cloud servers, meaning you can leverage the power of Google hardware, including GPUs and TPUs, regardless of the power of your machine. All you need is a browser. You can also use this notebook to set up TRAUMA CENTRE locally instead of on the cloud. Colab runtimes are also ephemeral (meaning everything you installed/put on the system gets erased each and every time you disconnect and delete a session), but your data will be saved to your Google drive. The free tier of Google Colab requires no subscription and gives you a fair amount of free compute units that renew. If you need more compute units you can purchase a subscription for the PRO or PRO+ version of Google Colab [HERE](https://colab.research.google.com/signup). You can also purchase compute units without a subscription (prepaid).
 
 
 NOTE: FOR THIS WIKI THE SUBJECT USED TO TRAIN THE A.I WILL BE SHREK.
