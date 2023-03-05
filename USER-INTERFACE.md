@@ -15,10 +15,38 @@ Original | Negative: purple | Negative: tentacles
 -- | -- | --
 ![negative-base](https://user-images.githubusercontent.com/121518935/222031490-316e0829-ba56-47c2-9db4-b7531465b15b.png) |![negative-purple](https://user-images.githubusercontent.com/121518935/222031570-29568cd5-71ee-4c0b-a42d-8e94070bb299.png) |![negative-tentacles](https://user-images.githubusercontent.com/121518935/222031613-6d783633-16c8-41db-9e94-cc166e26cc8d.png)|  
 
+### - WIDTH 
+Sets the width of the generated images
+
+### - HEIGHT 
+Sets the height of the generated images
+
+### BATCH SIZE
+Batch size is the number of images generated each time. Since the final images are very dependent on the random seed, it is always a good idea to generate a few images at a time. This way, you can get a good sense of what the current prompt can do.
+
+Recommendation: Set batch size to 4 or 8.
+
+
 ### - CFG SCALE
 The CFG scale adjusts how much the image looks closer to the prompt and/ or input image. If CFG Scale is greater, the output will be more in line with the input prompt and/or input image, but it will be distorted. On the other hand, the lower the CFG Scale value, the more likely it is to drift away from the prompt or the input image, but the better quality.
 
 The value of the CFG scale and the fidelity between the prompt & output images are directly proportional to each other. The value of the CFG Scale and the quality of the output are inversely proportional to each other.
+
+Classifier Free Guidance scale is a parameter to control how much the model should respect your prompt.
+
+**1 – Mostly ignore your prompt.**
+
+**3 – Be more creative.**
+
+**7 – A good balance between following the prompt and freedom.**
+
+**15 – Adhere more to prompt.**
+
+**30 – Strictly follow the prompt.**
+
+Below are a few examples of increasing the CFG scale with the same random seed. In general, you should stay away from the two extremes – 1 and 30.
+
+Recommendation: Start with 7. Increase if you want it to follow your prompt more.
 
 **EXAMPLE:**
 
@@ -29,7 +57,31 @@ At the same time, if you compare the image with the CFG value of 7 and the image
 
 If you take images with CFG values of 9 and 10, though the face looks good, the color of the suit is completely different from the input prompt. The faces look oversaturated on images with CFG values above 12. According to me, the image with the CFG value of 7 looks more realistic.
 
+### - SEED
+A number that affects the generated images. a different seed will generate different variations within the generated images. The random seed determines the initialize noise pattern and hence the final image.
+
+Setting it to -1 means using a random one every time. It is useful when you want to generate new images. On the other hand, fixing it would result in the same images in each new generation.
+
+How to find the seed used for an image if you use random seed? In the dialog box, you should see something like:
+
+Steps: 20, Sampler: Euler a, CFG scale: 7, Seed: 4239744034, Size: 512×512, Model hash: 7460a6fa
+
+
+Simply copy this seed value to seed input box. If you generate more than one image at a time, the seed value of the second image is this number incremented by 1, and so on. Alternatively, click the recycle button to reuse the seed from the last generation.
+
+Recommendation: Set to -1 to explore. Fix to a value for fine-tuning.
+
+
+
 ### - SAMPLING STEPS
+
+Quality improves as the sampling step increases. Typically 20 steps with Euler sampler is enough to reach a high quality, sharp image. Although the image will still change subtly when stepping through to higher values, it will become different but not necessarily higher quality.
+
+Recommendation: 20 steps. Adjust to higher if you suspect quality is low.
+
+### - HIRES. FIX
+A convenience option to partially render your image at a lower resolution, upscale it, and then add details at a high resolution. By default, txt2img makes horrible images at very high resolutions, and this makes it possible to avoid using the small picture's composition. Enabled by checking the "Hires. fix" checkbox on the txt2img page.
+
 
 
 ### - SAVE
@@ -45,9 +97,6 @@ Send the generated IMAGE to IMG2IMG INPAINT for further editing/refining.
 ### - Restore faces
 Restores distorted faces.
 
-
-### - Hires. fix
-A convenience option to partially render your image at a lower resolution, upscale it, and then add details at a high resolution. By default, txt2img makes horrible images at very high resolutions, and this makes it possible to avoid using the small picture's composition. Enabled by checking the "Hires. fix" checkbox on the txt2img page.
 
 ## IMG2IMG TAB
 
