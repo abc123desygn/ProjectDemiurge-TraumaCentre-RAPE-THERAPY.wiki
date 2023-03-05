@@ -26,3 +26,13 @@ CLICK THE ICON BELOW FOR THE TRAINING NOTEBOOK:
 
 [![](https://img.shields.io/static/v1?message=Open%20in%20Colab&logo=googlecolab&labelColor=5c5c5c&color=0f80c1&label=%20&style=for-the-badge)](https://colab.research.google.com/github/abc123desygn/ProjetDemiurge-TrainingResource-B/blob/main/ABC_123_DESYGN_%E2%84%A2_(DEMIURGE)_TRAINING_RESOURCE_B.ipynb) 
 
+## TRAINING RESOURCE C
+
+ProjectDemiurge Software involves training a Convolutional Neural Network (called UNET) to to learn a new concept (someone's face). In this NOTEBOOK, we'll work through setting up a DEEP NEURAL NETWORK.
+
+
+
+CLICK THE ICON BELOW FOR THE TRAINING NOTEBOOK:
+
+[![](https://img.shields.io/static/v1?message=Open%20in%20Colab&logo=googlecolab&labelColor=5c5c5c&color=0f80c1&label=%20&style=for-the-badge)](https://colab.research.google.com/github/abc123desygn/ProjetDemiurge-TrainingResource-C/blob/main/ABC_123_DESYGN_%E2%84%A2_(DEMIURGE)_TRAINING_RESOURCE_C.ipynb) 
+
