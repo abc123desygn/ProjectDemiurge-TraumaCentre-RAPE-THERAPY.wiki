@@ -6,6 +6,62 @@
 ### - Prompt
 Type what you want to see and hit generate!
 
+### - Identifier
+the identifier is the phrase you number your instance images (images of subject) with. You can generate images with or without your subject. You use unique identifier if you want the software to generate images of the subject as you describe. If you labeled your images with the identifier "phtmejhn" e.g phtmejhn (1).jpg, phtmejhn (2).jpg, phtmejhn (3).jpg then you would use the phrase "phtmejhn" in your **PROMPT** to generate images of your subject. 
+
+So if you would like to generate an image of your subject in a suit (and you used the phrase **phtmejhn** to label images) then you could type: 
+
+> PROMPT **phtmejhn in a suit.**
+
+### - Token 
+The **token** is a phrase that you use to activate the particular style in ProjectDemiurge. To use it just type the **token** into the **prompt** box when you type what you want to see (It is recommended that you use it at the beginning of your prompt). Be sure use your token when you type in your prompt! The tokens for **ProjectDemiurge** are as follows:
+
+* **RetrowaveStudio (2 Styles)**
+
+> (Synthwave) token 1 - 'snthwve style'
+
+> (Inkpunk) token 2 - 'nvinkpunk'
+
+So if you would like to generate an image of your subject  in a suit in RetrowaveStudio (and you use the phrase **phtmejhn** to label images) then you could type: 
+
+> **nvinkpunk phtmejhn in a suit.**
+
+OR
+
+> **snthwve style phtmejhn in a suit.**
+
+
+* **Modeling Agency A**
+
+> token - modelshoot
+
+**EXAMPLE USAGE:**
+![MODELSHOOT SAMPLE B](https://user-images.githubusercontent.com/121518935/223868283-aa4fcec4-6a94-49df-894f-fda940fdc646.jpeg)
+
+* **Modeling Agency B**
+
+> token - timeless style
+
+* **Modeling Agency C**
+
+> token - portrait+ style
+
+**EXAMPLE USAGE:**
+![MODELING AGENCY C SAMPLE B](https://user-images.githubusercontent.com/121518935/223868383-956175f4-fc96-418b-a13e-f45fc35a33e3.jpeg)
+
+
+* **Modeling Agency D**
+
+> token - analog style
+
+* **Modeling Agency E**
+
+> token - lnkdn photography
+
+* **TraumaCentre**
+
+> NONE
+
 
 ### - Negative prompt
 Allows you to use another prompt of things the model should avoid when generating the picture. This works by using the negative prompt for unconditional conditioning in the sampling process instead of an empty string.
@@ -52,6 +108,7 @@ Recommendation: Start with 7. Increase if you want it to follow your prompt more
 
 Prompt: Portrait of Tom Cruise in red suit, 4k, high quality
 
+![24-2048x1152](https://user-images.githubusercontent.com/121518935/223868891-fd72e40a-c18f-437c-b36f-896ac82f2dd9.jpg)
 ![25-2048x1152](https://user-images.githubusercontent.com/121518935/222941212-ef07d56a-40bd-4869-93cf-3ff1eb50a58d.jpg)
 At the same time, if you compare the image with the CFG value of 7 and the image with the CFG value of 18, the color and the portrait of the image with the CFG value of 18 are perfectly in line with the prompt. But, there is a lot of noise compared to the image with a CFG value of 7.
 
