@@ -109,7 +109,7 @@ Try to change things up as much as possible in each picture. This means:
 Before the images can be processed they must first be resized. This notebook includes an automatic smartcrop but if it doesn't work I highly recommended cropping your images down to 512x512 before uploading for training to avoid any unexpected results. An easy method of doing this is using a website like https://www.birme.net/
 
 
-### Identifier
+### Labeling Images (Identifier)
 
 once your images are resized you will need to rename them all to the same unique identifier this will be how you call upon your style/subject in stable diffusion after the training , an easy way to rename all your files on Windows is to select all the ones you need to rename then hit F2 and rename to whatever you want the **identifier** to be this should rename all files to **identifier (1) identifier (2)** and so on. For this wiki I will be using shrk for shrek. It is best to use a word that isn't a real word for the identifier. All images should be the in same format (e.g .jpg, .jpeg, .png etc). Use a variety of different images preferably in  a variety of different lighting situations (mostly close ups (face/shoulders), then some mid shots, few full body shots). make sure your identifier isn't a real word.
 
@@ -143,7 +143,7 @@ Now we should be ready to upload our instance images to do so just hit play on t
 
 Once completed your next option is to upload concept images these images will be used as heavy regularisation and should be similar to what you are training on to help the model create images of your trained subject in many different poses or backgrounds that aren't in the instance images essentially helping to not overfit your model.
 
-## B) CAPTIONS
+## B) CAPTIONS (Optional)
 Opens a tool to manually create captions or edit existing captions of the instance images.
 
 * For each training image, create a text file with the same filename (e.g. "train1.jpg" > "train1.txt")
