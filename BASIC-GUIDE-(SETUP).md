@@ -8,7 +8,7 @@ The document you will be using is not a static web page, but an interactive envi
 
 The requirements to run this SOFTWARE are quite high so we will be using Colaboratory. Colab notebooks execute code on Google's high end cloud servers, meaning you can leverage the power of Google hardware, including GPUs and TPUs, regardless of the power of your machine. All you need is a browser. You can also use this notebook to set up TRAUMA CENTRE locally instead of on the cloud. Colab runtimes are also ephemeral (meaning everything you installed/put on the system gets erased each and every time you disconnect and delete a session), but your data will be saved to your Google drive. The free tier of Google Colab requires no subscription and gives you a fair amount of free compute units that renew. If you need more compute units or access to faster more powerful machines you can purchase a subscription for the PRO or PRO+ version of Google Colab [HERE](https://colab.research.google.com/signup). You can also purchase compute units as needed without a subscription (prepaid). To use Google Colab first sign up for a free Google Gmail account (you also get a free Google Drive to store your files) [HERE](https://accounts.google.com/signup). 
 
-Google Colab runs on a pre-configured **Linux** Ubuntu with **Python** Installed.
+Google Colab runs on a pre-configured **Linux** Ubuntu system with **Python** Pre-Installed.
 
 
 
