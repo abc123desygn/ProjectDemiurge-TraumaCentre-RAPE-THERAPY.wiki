@@ -9,9 +9,15 @@ Type what you want to see and hit generate!
 ### - Identifier
 the identifier is the phrase you number your instance images (images of subject) with. You can generate images with or without your subject. You use unique identifier if you want the software to generate images of the subject as you describe. If you labeled your images with the identifier "phtmejhn" e.g phtmejhn (1).jpg, phtmejhn (2).jpg, phtmejhn (3).jpg then you would use the phrase "phtmejhn" in your **PROMPT** to generate images of your subject. 
 
-So if you would like to generate an image of your subject in a suit (and you used the phrase **phtmejhn** to label images) then you could type: 
+**EXAMPLE 1:** So if you would like to generate an image of your subject in a suit (and you used the phrase **phtmejhn** to label images) then you could type: 
 
 > PROMPT **phtmejhn in a suit.**
+
+**EXAMPLE 2:**
+If you labeled your images with the identifier "picosro" e.g picosro (1).jpg, picosro (2).jpg, picosro (3).jpg then you would use the phrase "picosro" in your PROMPT to generate images of your subject.
+
+> PROMPT **picosro in a suit.**
+
 
 ### - Token 
 The **token** is a phrase that you use to activate the particular style in ProjectDemiurge. To use it just type the **token** into the **prompt** box when you type what you want to see (It is recommended that you use it at the beginning of your prompt). Be sure use your token when you type in your prompt! The tokens for **ProjectDemiurge** are as follows:
@@ -33,9 +39,9 @@ OR
 
 * **Modeling Agency A**
 
-> token - modelshoot
+> token - modelshoot style
 
-**EXAMPLE USAGE:**
+**EXAMPLE USAGE: (MODELING AGENCY A)**
 ![MODELSHOOT SAMPLE B](https://user-images.githubusercontent.com/121518935/223868283-aa4fcec4-6a94-49df-894f-fda940fdc646.jpeg)
 
 * **Modeling Agency B**
@@ -60,7 +66,7 @@ OR
 
 * **TraumaCentre**
 
-> NONE
+> NON TOKEN REQUIRED
 
 
 ### - Negative prompt
