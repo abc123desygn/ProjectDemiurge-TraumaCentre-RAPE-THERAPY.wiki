@@ -166,6 +166,7 @@ Restores distorted faces.
 IMG2IMG GENERATES AN IMAGE FROM A TEXT PROMPT AND A STARTING IMAGE. YOU CAN SEND THE STARTING IMAGE TO THE IMG2IMG TAB FROM THE TEXT2IMG TAB.
 
 <img width="1239" alt="Screenshot 2023-02-28 at 10 32 58 PM" src="https://user-images.githubusercontent.com/121518935/222030470-fbdcfa4e-2709-4fd3-8b39-897f6bb685c2.png"> 
+<img width="1233" alt="Screenshot 2023-02-28 at 10 33 28 PM" src="https://user-images.githubusercontent.com/121518935/222030465-6090701d-92fd-4b70-ac75-6f03762f764f.png">
 
 ### Prompt
 Type what you want to see and hit generate!
@@ -184,7 +185,7 @@ CLIP interrogator allows you to retrieve the prompt from an image. The prompt wo
 ***
 
 
-<img width="1233" alt="Screenshot 2023-02-28 at 10 33 28 PM" src="https://user-images.githubusercontent.com/121518935/222030465-6090701d-92fd-4b70-ac75-6f03762f764f.png">
+
 
 ### Attention/emphasis
 Using () in the prompt increases the model's attention to enclosed words, and [] decreases it. You can combine multiple modifiers:
