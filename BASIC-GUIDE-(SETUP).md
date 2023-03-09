@@ -84,13 +84,6 @@ Important: Don’t use spaces in the session name. Instead, use _ or -.
 <img width="1249" alt="Screenshot 2023-03-03 at 9 38 08 PM" src="https://user-images.githubusercontent.com/121518935/222869643-71f7f371-0406-45e5-a77a-98bcb7fba47c.png">
 
 
-Now this part is very important for training we need instance_images these are the images of the subject/style you wish to train. Instance images are custom images that represents the specific concept for ProjectDemiurge training. You should collect high quality images based on your use cases.
-
-This notebook includes smartcrop but if it doesn't work I highly recommended cropping your images down to 512x512 this size for training to avoid any unexpected results, an easy method of doing this is using a website like https://www.birme.net/
-
-once your images are resized you will need to rename them all to the same unique identifier this will be how you call upon your style/subject in stable diffusion after the training , an easy way to rename all your files on Windows is to select all the ones you need to rename then hit F2 and rename to whatever you want the token to be this should rename all files to token (1) token (2) and so on. For me I will be using shrk for shrek. It is best to use a word that isn't a real word for the identifier. All images should be the in same format (e.g .jpg, .jpeg, .png etc). Use a variety of different images preferably in  a variety of different lighting situations (mostly close ups (face/shoulders), then some mid shots, few full body shots). 
-
-
 ### Choosing Images
 
 When choosing images, it’s recommended to keep the following in mind to get the best results:
@@ -109,6 +102,22 @@ Try to change things up as much as possible in each picture. This means:
 * It’s recommended that you provide 10 images of what you’d like to train the A.I on to get great results, when training on faces.
 
 * Using old images from around the same time will result in the subject looking younger (the age the were in the old pictures) in the generated images.
+
+
+### Cropping Images
+
+Before the images can be processed they must first be resized. This notebook includes an automatic smartcrop but if it doesn't work I highly recommended cropping your images down to 512x512 before uploading for training to avoid any unexpected results. An easy method of doing this is using a website like https://www.birme.net/
+
+
+### Identifier
+
+once your images are resized you will need to rename them all to the same unique identifier this will be how you call upon your style/subject in stable diffusion after the training , an easy way to rename all your files on Windows is to select all the ones you need to rename then hit F2 and rename to whatever you want the **identifier** to be this should rename all files to **identifier (1) identifier (2)** and so on. For this wiki I will be using shrk for shrek. It is best to use a word that isn't a real word for the identifier. All images should be the in same format (e.g .jpg, .jpeg, .png etc). Use a variety of different images preferably in  a variety of different lighting situations (mostly close ups (face/shoulders), then some mid shots, few full body shots). make sure your identifier isn't a real word.
+
+The identifier is the phrase you number your instance images (images of subject) with. You can generate images with or without your subject. You use unique identifier if you want the software to generate images of the subject as you describe. If you labeled your images with the identifier "phtmejhn" e.g phtmejhn (1).jpg, phtmejhn (2).jpg, phtmejhn (3).jpg then you would use the phrase "phtmejhn" in your PROMPT to generate images of your subject. If you labeled your images with the identifier "picosro" e.g picosro (1).jpg, picosro (2).jpg, picosro (3).jpg then you would use the phrase "picosro" in your PROMPT to generate images of your subject.
+
+
+
+
 
 **Additional Options:**
 
