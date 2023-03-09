@@ -71,6 +71,11 @@ For more information, we recommend looking into [Elucidating the Design Space of
 The *denoising* process is repeated *ca.* 50 times to step-by-step retrieve better latent image representations.
 Once complete, the latent image representation is decoded by the decoder part of the variational auto encoder.
 
+## What are some of the Neural other Network architectures involved in ProjectDemiurge and what do they do?
+
+* U-Net
+* CLIP
+* ControlNet (COMING SOON)
 
 ## Where Generated Images Are Stored
 * Generated Images are stored by default in your Google Drive in My Drive > sd > stable-diffusion > outputs > txt2img-images
