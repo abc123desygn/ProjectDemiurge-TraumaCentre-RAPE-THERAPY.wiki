@@ -1,4 +1,4 @@
-**Welcome to the ProjectDemiurge-TraumaCentre-RAPE-THERAPY wiki!**
+**Welcome to the ProjectDemiurge wiki!**
 
 
 # INTRO
@@ -6,7 +6,10 @@
 ### GOOGLE COLAB
 The document you will be using is not a static web page, but an interactive environment called a Colab notebook that lets you write and execute code.
 
-The requirements to run this SOFTWARE are quite high so we will be using Colaboratory. Colab notebooks execute code on Google's high end cloud servers, meaning you can leverage the power of Google hardware, including GPUs and TPUs, regardless of the power of your machine. All you need is a browser. You can also use this notebook to set up TRAUMA CENTRE locally instead of on the cloud. Colab runtimes are also ephemeral (meaning everything you installed/put on the system gets erased each and every time you disconnect and delete a session), but your data will be saved to your Google drive. The free tier of Google Colab requires no subscription and gives you a fair amount of free compute units that renew. If you need more compute units you can purchase a subscription for the PRO or PRO+ version of Google Colab [HERE](https://colab.research.google.com/signup). You can also purchase compute units without a subscription (prepaid). To use Google Colab first sign up for a free Google Gmail account (you also get a free Google Drive) [HERE](https://accounts.google.com/signup)
+The requirements to run this SOFTWARE are quite high so we will be using Colaboratory. Colab notebooks execute code on Google's high end cloud servers, meaning you can leverage the power of Google hardware, including GPUs and TPUs, regardless of the power of your machine. All you need is a browser. You can also use this notebook to set up TRAUMA CENTRE locally instead of on the cloud. Colab runtimes are also ephemeral (meaning everything you installed/put on the system gets erased each and every time you disconnect and delete a session), but your data will be saved to your Google drive. The free tier of Google Colab requires no subscription and gives you a fair amount of free compute units that renew. If you need more compute units you can purchase a subscription for the PRO or PRO+ version of Google Colab [HERE](https://colab.research.google.com/signup). You can also purchase compute units without a subscription (prepaid). To use Google Colab first sign up for a free Google Gmail account (you also get a free Google Drive) [HERE](https://accounts.google.com/signup). 
+
+Google Colab runs on a pre-configured **Linux** Ubuntu with **Python** Installed.
+
 
 
 NOTE: FOR THIS WIKI THE SUBJECT USED TO TRAIN THE A.I WILL BE SHREK.
@@ -17,7 +20,7 @@ NOTE: FOR THIS WIKI THE SUBJECT USED TO TRAIN THE A.I WILL BE SHREK.
 * STEPS 1-5 SHOULD RUN NO PROBLEM. YOU DON'T HAVE TO DO ANYTHING BUT RUN THE CELL. **(STRAIGHTFORWARD)**
 * IN STEP 6 YOU RUN THE CELL AFTER YOU ENTER A SESSION NAME OR PROVIDE A SESSION LINK. **(STRAIGHTFORWARD)**
 * IN STEP 7A YOU UPLOAD PICTURES OF THE SUBJECT. 7B AND 7C ARE OPTIONAL **(STRAIGHTFORWARD)**
-* **CELL 8 IS TH ONLY CELL THAT MIGHT TAKE SOME WORK (THOUGH I TRY TO PROVIDE THE BEST DEFAULT VALUES FOR THE AVERAGE PHOTO). SEE SECTION ON TUNING HYPERPARAMETERS.**
+* **CELL 8 IS THE ONLY CELL THAT MIGHT TAKE SOME WORK (THOUGH I TRY TO PROVIDE THE BEST DEFAULT VALUES FOR THE AVERAGE PHOTO). SEE SECTION ON TUNING HYPERPARAMETERS.**
 
 * STEPS 9: RUN THE CELL AND CLICK THE LINK. **(STRAIGHTFORWARD)**
 
