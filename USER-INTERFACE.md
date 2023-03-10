@@ -206,7 +206,7 @@ CLIP interrogator allows you to retrieve the prompt from an image. The prompt wo
 ![CLIP-interrogate](https://user-images.githubusercontent.com/121518935/222032083-0f0b2b42-69ba-48a3-9998-27e43d502cc5.png)
 
 
-### ControlNet (COMING SOON)
+### ControlNet 
 ControlNet doesn’t have its own tab in the User Interface. Instead it’ll show up as a its own section at the bottom of the txt2img or img2img tabs.
 
 Scroll down and expand this section either in the txt2img tab or the img2img tab.
