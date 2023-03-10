@@ -6,6 +6,25 @@
 ### - Prompt
 Type what you want to see and hit generate!
 
+
+**NOTE: Adding attention/emphasis in prompt**
+
+Using () in the prompt increases the model's attention to enclosed words, and [] decreases it. You can combine multiple modifiers:
+
+![attention-3](https://user-images.githubusercontent.com/121518935/222941428-a6fee071-87c4-4ce8-bf25-4f71bd49ea8c.jpg)
+Cheat sheet:
+
+* a (word) - increase attention to word by a factor of 1.1
+* a ((word)) - increase attention to word by a factor of 1.21 (= 1.1 * 1.1)
+* a [word] - decrease attention to word by a factor of 1.1
+* a (word:1.5) - increase attention to word by a factor of 1.5
+* a (word:0.25) - decrease attention to word by a factor of 4 (= 1 / 0.25)
+* a \(word\) - use literal () characters in prompt
+With (), a weight can be specified like this: (text:1.4). If the weight is not specified, it is assumed to be 1.1. Specifying weight only works with () not with [].
+
+If you want to use any of the literal ()[] characters in the prompt, use the backslash to escape them: anime_\(character\).
+
+
 ### - Identifier
 the identifier is the phrase you number your instance images (images of subject) with. You can generate images with or without your subject. You use unique identifier if you want the software to generate images of the subject as you describe. If you labeled your images with the identifier "phtmejhn" e.g phtmejhn (1).jpg, phtmejhn (2).jpg, phtmejhn (3).jpg then you would use the phrase "phtmejhn" in your **PROMPT** to generate images of your subject. 
 
@@ -163,13 +182,17 @@ Restores distorted faces.
 
 ## IMG2IMG TAB
 
-IMG2IMG GENERATES AN IMAGE FROM A TEXT PROMPT AND A STARTING IMAGE. YOU CAN SEND THE STARTING IMAGE TO THE IMG2IMG TAB FROM THE TEXT2IMG TAB.
+IMG2IMG GENERATES AN IMAGE FROM A TEXT PROMPT AND A STARTING IMAGE. YOU CAN SEND THE STARTING IMAGE TO THE IMG2IMG TAB FROM THE TEXT2IMG TAB. IMG2IMG Deconstructs an input image using a reverse of the Euler diffuser to create the noise pattern which is then used to construct the input prompt. First drop the initial image in the box below the prompt fields then type what you want to see generated with from that image
 
 <img width="1239" alt="Screenshot 2023-02-28 at 10 32 58 PM" src="https://user-images.githubusercontent.com/121518935/222030470-fbdcfa4e-2709-4fd3-8b39-897f6bb685c2.png"> 
 <img width="1233" alt="Screenshot 2023-02-28 at 10 33 28 PM" src="https://user-images.githubusercontent.com/121518935/222030465-6090701d-92fd-4b70-ac75-6f03762f764f.png">
 
+![img2img-warrior](https://user-images.githubusercontent.com/121518935/224203012-ec1b9e90-3e15-4853-9590-060ad787e0f8.jpg)
+
+
+
 ### Prompt
-Type what you want to see and hit generate!
+Type what you want to see and hit generate! (Same as prompt in the txt2img tab).
 
 
 ### Negative prompt
@@ -182,24 +205,131 @@ CLIP interrogator allows you to retrieve the prompt from an image. The prompt wo
 
 ![CLIP-interrogate](https://user-images.githubusercontent.com/121518935/222032083-0f0b2b42-69ba-48a3-9998-27e43d502cc5.png)
 
+
+### ControlNet (COMING SOON)
+ControlNet doesn’t have its own tab in the User Interface. Instead it’ll show up as a its own section at the bottom of the txt2img or img2img tabs.
+
+Scroll down and expand this section either in the txt2img tab or the img2img tab.
+
+![2023-02-23-16_04_27-Stable-Diffusion](https://user-images.githubusercontent.com/121518935/224205228-92c5a82c-75c2-4ae3-ba5d-693e0e8eea09.png)
+
+
+To-dos:
+
+1. Check “Enable“
+2. Select a Preprocessor and then select the corresponding Model (eg. openpose & control_openposer-fp16).
+
+**ControlNet with Canny Edge**
+
+Prompt: "bird"
+![p1](https://user-images.githubusercontent.com/121518935/224207823-aaa6ec10-b15e-42e9-a5b4-ea902629be23.png)
+
+Prompt: "cute dog"
+![p2](https://user-images.githubusercontent.com/121518935/224207908-9f5efb5c-7b21-4e2c-943d-8bb060923675.png)
+
+**ControlNet with M-LSD Lines**
+Prompt: "room"
+![p3](https://user-images.githubusercontent.com/121518935/224208042-7c1170db-2517-4f3f-b88d-fe847b9c2474.png)
+
+Prompt: "building"
+![p4](https://user-images.githubusercontent.com/121518935/224208117-28494ea4-99bf-4b5f-b2c6-198d6f357705.png)
+
+
+**ControlNet with HED Boundary**
+
+Prompt: "oil painting of handsome old man, masterpiece"
+![p5](https://user-images.githubusercontent.com/121518935/224208263-e8731e82-5be7-478c-abf6-6d89201b17d3.png)
+
+Prompt: "Cyberpunk robot"
+![p6](https://user-images.githubusercontent.com/121518935/224208435-e0037234-16cd-4d41-836c-8e446fe7a0dd.png)
+
+**ControlNet with User Scribbles**
+
+Draw scribbles outside the UI (using your favorite drawing software, for example, MS Paint, mobile phone) and then import the scribble image.
+
+Prompt: "turtle"
+
+![p7](https://user-images.githubusercontent.com/121518935/224208655-fa668e5e-6892-4fda-b794-3c7418173979.png)
+
+**ControlNet with Human Pose**
+
+input an image and then the Openpose will detect the pose for you.
+
+Prompt: "Chief in the kitchen"
+![p11](https://user-images.githubusercontent.com/121518935/224208869-e9012404-292c-488a-90d2-f622dbb3c71a.png)
+
+Prompt: "An astronaut on the moon"
+
+![p12](https://user-images.githubusercontent.com/121518935/224208934-bf4dac05-f009-4124-a311-205d01862db7.png)
+
+**ControlNet with Semantic Segmentation**
+input an image and then a model called Uniformer will detect the segmentations for you.
+
+Prompt: "House"
+
+![p13 (1)](https://user-images.githubusercontent.com/121518935/224209272-dff48278-306d-4278-8073-c3dbaf8e8fe3.png)
+
+Prompt: "River"
+
+![p14](https://user-images.githubusercontent.com/121518935/224209320-b10cb967-6768-47f4-aacd-8e6beb2673fa.png)
+
+**ControlNet with Depth**
+
+Prompt: "Stormtrooper's lecture"
+
+![p15](https://user-images.githubusercontent.com/121518935/224209555-f1de0e2a-caf5-42b1-a05a-9f8b94eefe91.png)
+
+**ControlNet with Normal Map**
+
+Prompt: "Cute toy"
+
+![p17](https://user-images.githubusercontent.com/121518935/224209711-9663fe10-41ee-4d81-bf2f-1a5baa86a1e8.png)
+
+Prompt: "Plaster statue of Abraham Lincoln"
+
+![p18](https://user-images.githubusercontent.com/121518935/224209792-0466fb89-c445-4d14-8c2b-27664232b2e6.png)
+
+
+**EXAMPLE: CONTROLNET IN IMG2IMG TAB**
+
+
+Same as always. Drag and drop the image you want to use into the normal img2img input area. To use ControlNet add [controlnet] to your prompt.
+
+Here I’ll use an image of Darth Vader:
+
+![2023-02-23-16_07_20-NVIDIA-GeForce-Overlay-1](https://user-images.githubusercontent.com/121518935/224205793-d4dca9f2-99f2-47b7-bf8e-7b5cde44437d.png)
+
+Then scroll down to the ControlNet section. Drag and drop your controller image into the ControlNet image input area.
+
+The controller image is what you will actually use to constrain/control the result. What you’re using for this image really depends on what model you are using.
+
+For example, if you’re using the OpenPose model, the controller image will contain the actual pose you want.
+
+As an example, I’m going to use this image of a man on a bus:
+
+![2023-02-23-16_14_57-Stable-Diffusion](https://user-images.githubusercontent.com/121518935/224205890-3c580543-850a-4650-9278-e7bd3e67280d.png)
+
+You won’t actually see the original pixels of this controller image reflected in the final image.
+
+The only thing that matters is what information the ControlNet model you choose processes from this image (scroll down and click Preview annotation result to see what information the ControlNet model extrapolates from the controller image).
+
+Remember to write a prompt! I’m taking a few thematic and stylistic elements from my original image, using the ControlNet image to control the pose, and finally using the prompt to really drive things home:
+
+**PROMPT:** [controlnet] darth vader sitting on bus looking at his phone wearing black gloves, new york city passing by outside. 
+
+Press Generate:
+
+![00079-562447729](https://user-images.githubusercontent.com/121518935/224206070-1ecf083d-ceb5-49c5-9a45-b8c5debc2455.png)
+
+Keep in mind OpenPose is one of many models, each with different possiblities and applications. I recommend you download and test all the models for yourself!
+
+
+
+
+
 ***
 
 
 
 
-### Attention/emphasis
-Using () in the prompt increases the model's attention to enclosed words, and [] decreases it. You can combine multiple modifiers:
-
-![attention-3](https://user-images.githubusercontent.com/121518935/222941428-a6fee071-87c4-4ce8-bf25-4f71bd49ea8c.jpg)
-Cheat sheet:
-
-* a (word) - increase attention to word by a factor of 1.1
-* a ((word)) - increase attention to word by a factor of 1.21 (= 1.1 * 1.1)
-* a [word] - decrease attention to word by a factor of 1.1
-* a (word:1.5) - increase attention to word by a factor of 1.5
-* a (word:0.25) - decrease attention to word by a factor of 4 (= 1 / 0.25)
-* a \(word\) - use literal () characters in prompt
-With (), a weight can be specified like this: (text:1.4). If the weight is not specified, it is assumed to be 1.1. Specifying weight only works with () not with [].
-
-If you want to use any of the literal ()[] characters in the prompt, use the backslash to escape them: anime_\(character\).
 
