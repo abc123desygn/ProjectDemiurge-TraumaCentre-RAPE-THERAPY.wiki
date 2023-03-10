@@ -122,7 +122,7 @@ In contrast, [parameters](https://developers.google.com/machine-learning/glossar
 
 ## Fundamentals
 
-A floating-point number that tells the [gradient descent](https://developers.google.com/machine-learning/glossary/#gradient_descent) algorithm how strongly to adjust weights and biases on each [iteration](https://developers.google.com/machine-learning/glossary/#iteration). For example, a learning rate of 0.3 would adjust weights and biases three times more powerfully than a learning rate of 0.1.
+The Learning rate is a floating-point number that tells the [gradient descent](https://developers.google.com/machine-learning/glossary/#gradient_descent) algorithm how strongly to adjust weights and biases on each [iteration](https://developers.google.com/machine-learning/glossary/#iteration). For example, a learning rate of 0.3 would adjust weights and biases three times more powerfully than a learning rate of 0.1.
 
 Learning rate is a key [hyperparameter](https://developers.google.com/machine-learning/glossary/#hyperparameter). If you set the learning rate too low, training will take too long. If you set the learning rate too high, gradient descent often has trouble reaching [convergence](https://developers.google.com/machine-learning/glossary/#convergence).
 
