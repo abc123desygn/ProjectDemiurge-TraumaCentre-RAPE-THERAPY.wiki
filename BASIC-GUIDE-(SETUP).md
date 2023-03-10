@@ -136,7 +136,7 @@ To mitigate blending of multiple subjects, it may help using UNet_Learning_Rate:
 
 ![208595856-2e806936-92e8-4781-ad4b-52aac1fe2ec8](https://user-images.githubusercontent.com/121518935/221380551-34a0c7d5-4295-485e-a1b1-30ec5ae2a211.jpg)
 
-
+### Uploading Images
 Now we should be ready to upload our instance images to do so just hit play on the instance images cell and at the bottom you should see options to upload or cancel the upload.
 
 ![208600246-d41a0247-8ee8-40ba-bbbb-11ec2eada612](https://user-images.githubusercontent.com/121518935/221379305-338c7e29-f827-4351-b7d5-890545d72d65.jpg)
@@ -172,7 +172,13 @@ For example: "a surprised caucasian 30 year old woman, with short brown hair and
 
 
 ### C) UPLOAD CONCEPT IMAGES FOR REGULARIZATION (OPTIONAL)
-Concept images are like **class images** but during training they are treated as instance images without including the identifier and trained only to the text encoder to help with diversity and variety. Concept images are essentially like class images but during training they are treated as instance images without including the identifier and trained only to the text encoder to help with diversity and variety. Class images are Regularization images for **prior-preservation loss** to prevent overfitting. To learn more about prior-preservation loss (with examples) see the section on TIPS FOR TUNING HYPERPARAMETERS.
+Concept images are like **class images** but during training they are treated as instance images without including the identifier and **trained only to the text encoder** to help with diversity and variety. Concept images are essentially like class images but during training they are treated as instance images without including the identifier and trained only to the text encoder to help with diversity and variety. Class images are Regularization images for **PRIOR-PRESERVATION LOSS** to prevent overfitting. To learn more about prior-preservation loss (with examples) see the section on TIPS FOR TUNING HYPERPARAMETERS. **CONCEPT IMAGES** replace class images, and they act as heavy **REGULARIZATION**.
+
+The filename doesn’t matter for concept images or the resolution. All that matters is the content of the image.
+
+**EXAMPLE**: you use 10 instance pictures of a specific person in a garage using the identifier “crrrr“, without concept images. At inference, most of the output when you use the term “crrrr” or even person will be a person inside a garage, because the terms person and garage are overwritten by the embeddings from the instance images when training the text encoder.
+
+Now you start over with the same instance images, but this time you add 200 concept images of different cars in different places, you set the text_encoder_concept_steps to 1500 steps, and now the text encoder receives more information about the token “car” and able to put it in different situations. At inference you will get relatively diverse situations for the car whilst keeping the same characteristics of the trained car.
 
 ## 8. TRAINING A.I TO RECOGNIZE SUJECT
 
