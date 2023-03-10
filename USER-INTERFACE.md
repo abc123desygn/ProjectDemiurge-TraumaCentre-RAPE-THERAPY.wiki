@@ -221,6 +221,9 @@ To-dos:
 
 **ControlNet with Canny Edge**
 
+![ControlNet-0-770x692](https://user-images.githubusercontent.com/121518935/224424453-706aa4ef-3c0c-46ad-abfc-a3d79bc49207.jpg)
+
+
 Prompt: "bird"
 ![p1](https://user-images.githubusercontent.com/121518935/224207823-aaa6ec10-b15e-42e9-a5b4-ea902629be23.png)
 
@@ -254,6 +257,10 @@ Prompt: "turtle"
 **ControlNet with Human Pose**
 
 input an image and then the Openpose will detect the pose for you.
+
+![ControlNet-3-770x439](https://user-images.githubusercontent.com/121518935/224424655-e4a42523-9147-460d-93ac-c79314a1e839.jpg)
+![ControlNet](https://user-images.githubusercontent.com/121518935/224424658-7c53e938-a590-4f2d-8cab-e4e808e0f130.jpg)
+
 
 Prompt: "Chief in the kitchen"
 ![p11](https://user-images.githubusercontent.com/121518935/224208869-e9012404-292c-488a-90d2-f622dbb3c71a.png)
