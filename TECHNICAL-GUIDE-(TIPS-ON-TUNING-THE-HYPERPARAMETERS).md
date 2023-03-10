@@ -22,6 +22,11 @@ Before we start, please be aware that this method should never be used for malic
 
 * Fine-tuning with or without EMA produced similar results.
 
+* Class images are **Regularization** images for **prior-preservation loss** to prevent overfitting. 
+
+* **Prior preservation loss** proved as a weak method for **regularizing** the model, **CONCEPT IMAGES** are implemented to replace class images, and they act as heavy **regularization**. They force the text encoder to widen its range of diversity after getting narrowed by the instance images. Concept images are like class images but during training they are treated as instance images without including the identifier and trained only to the text encoder to help with diversity and variety. The filename doesn’t matter for concept images or the resolution. All that matters is the content of the image.
+
+
 **Learning Rate Impact**
 
 TraumaCentre overfits very quickly. To get good results, tune the learning rate and the number of training steps in a way that makes sense for your dataset. In our experiments (detailed below), we fine-tuned on four different datasets with high and low learning rates. In all cases, we got better results with a low learning rate.
