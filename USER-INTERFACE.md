@@ -182,34 +182,85 @@ Restores distorted faces.
 
 ## IMG2IMG TAB
 
-IMG2IMG GENERATES AN IMAGE FROM A TEXT PROMPT AND A STARTING IMAGE. YOU CAN SEND THE STARTING IMAGE TO THE IMG2IMG TAB FROM THE TEXT2IMG TAB. IMG2IMG Deconstructs an input image using a reverse of the Euler diffuser to create the noise pattern which is then used to construct the input prompt. First drop the initial image in the box below the prompt fields then type what you want to see generated with from that image
-
 <img width="1239" alt="Screenshot 2023-02-28 at 10 32 58 PM" src="https://user-images.githubusercontent.com/121518935/222030470-fbdcfa4e-2709-4fd3-8b39-897f6bb685c2.png"> 
-<img width="1233" alt="Screenshot 2023-02-28 at 10 33 28 PM" src="https://user-images.githubusercontent.com/121518935/222030465-6090701d-92fd-4b70-ac75-6f03762f764f.png">
 
-![img2img-warrior](https://user-images.githubusercontent.com/121518935/224203012-ec1b9e90-3e15-4853-9590-060ad787e0f8.jpg)
-
-
-
-### Prompt
+### - Prompt
 Type what you want to see and hit generate! (Same as prompt in the txt2img tab).
 
 
-### Negative prompt
+### - Negative prompt
 Allows you to use another prompt of things the model should avoid when generating the picture. This works by using the negative prompt for unconditional conditioning in the sampling process instead of an empty string.
 
-### CLIP interrogator
+### - CLIP interrogator
 Originally by: https://github.com/pharmapsychotic/clip-interrogator
 
 CLIP interrogator allows you to retrieve the prompt from an image. The prompt won't allow you to reproduce this exact image (and sometimes it won't even be close), but it can be a good start.
 
 ![CLIP-interrogate](https://user-images.githubusercontent.com/121518935/222032083-0f0b2b42-69ba-48a3-9998-27e43d502cc5.png)
 
+### - Img2Img Tabs
 
-### ControlNet 
-ControlNet doesn’t have its own tab in the User Interface. Instead it’ll show up as a its own section at the bottom of the txt2img or img2img tabs.
+Within the img2img tab there are also 5 tabs (scroll down):
+1. img2img
+2. sketch
+3. inpaint
+4. inpaint sketch
+5. inpaint upload
+
+<img width="1233" alt="Screenshot 2023-02-28 at 10 33 28 PM" src="https://user-images.githubusercontent.com/121518935/222030465-6090701d-92fd-4b70-ac75-6f03762f764f.png">
+
+**IMG2IMG** 
+
+IMG2IMG GENERATES AN IMAGE FROM A TEXT PROMPT AND A STARTING IMAGE. YOU CAN SEND THE STARTING IMAGE TO THE IMG2IMG TAB FROM THE TEXT2IMG TAB. IMG2IMG Deconstructs an input image using a reverse of the Euler diffuser to create the noise pattern which is then used to construct the input prompt. First drop the initial image in the box below the prompt fields then type what you want to see generated with from that image.
+
+**EXAMPLE:**
+Original Image | Generated Image (Prompt: "A fantasy landscape, trending on artstation") | 
+-- | -- |
+![download (4)](https://user-images.githubusercontent.com/121518935/224484477-b4527cc4-78e7-4598-87d5-077ccec27b51.png)| ![download (5)](https://user-images.githubusercontent.com/121518935/224484486-b79d36ee-e3ab-4aa0-ad33-6ca1e8ffa239.png)|  
+
+
+
+
+**SKETCH (2ND IMG2IMG TAB)**
+
+The Sketch tab allows you to use a sketch and a text prompt to generate another image.
+
+**PROMPT:** 'A man with golden armor, and mask, rises from the sands, a shiny golden magical staff in one hand, Artstation, Cinematic, Golden Hour, Sunlight, detailed, elegant, ornate, desert, rocky mountains, a big shiny white sun in the background, Illustration, by Weta Digital, sandstorm, Painting, Saturated, Sun rays'. 
+
+![img2img-warrior](https://user-images.githubusercontent.com/121518935/224203012-ec1b9e90-3e15-4853-9590-060ad787e0f8.jpg)
+
+**INPAINT (3RD IMG2IMG TAB)**
+
+Inpainting allows you to select a section of the image and edit it with a text prompt.
+
+PROMPT: A CUTE PANDA ON A BENCH
+![maxresdefault](https://user-images.githubusercontent.com/121518935/224486844-ea237fca-5c05-4780-9990-645e56062ee4.jpg)
+
+
+
+**INPAINT SKETCH (4TH IMG2IMG TAB)**
+
+Inpaint sketch allows you to select a section of the image and edit it with a sketch.
+
+
+**INPAINT UPLOAD (5TH IMG2IMG TAB)**
+
+Inpaint upload allows you to upload a mask image and which allows you to edit the affected regions with a text prompt.
+
+
+
+
+
+
+
+
+
+### - ControlNet 
+ControlNet doesn’t have its own tab in the User Interface. Instead it’ll show up as a its own section at the bottom of the txt2img and the img2img tabs. To use ControlNet type "[controlnet]" in the prompt after loading the control image in the ControlNet section.
 
 Scroll down and expand this section either in the txt2img tab or the img2img tab.
+
+NOTE: CONTROLNET AND IMG2IMG ARE NOT THE SAME THING.
 
 ![2023-02-23-16_04_27-Stable-Diffusion](https://user-images.githubusercontent.com/121518935/224205228-92c5a82c-75c2-4ae3-ba5d-693e0e8eea09.png)
 
@@ -329,7 +380,6 @@ Press Generate:
 ![00079-562447729](https://user-images.githubusercontent.com/121518935/224206070-1ecf083d-ceb5-49c5-9a45-b8c5debc2455.png)
 
 Keep in mind OpenPose is one of many models, each with different possiblities and applications. I recommend you download and test all the models for yourself!
-
 
 
 
