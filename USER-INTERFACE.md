@@ -231,12 +231,21 @@ The Sketch tab allows you to use a sketch and a text prompt to generate another 
 
 **INPAINT (3RD IMG2IMG TAB)**
 
-Inpainting allows you to select a section of the image and edit it with a text prompt.
+Inpainting allows you to select a section of the image and edit it with a text prompt. Draw a mask over a part of the image, and that part will be in-painted.
+
+![inpainting](https://user-images.githubusercontent.com/121518935/224495087-e076514d-2064-40cf-ad7e-a5de2a674991.png)
+
 
 PROMPT: A CUTE PANDA ON A BENCH
 ![maxresdefault](https://user-images.githubusercontent.com/121518935/224486844-ea237fca-5c05-4780-9990-645e56062ee4.jpg)
 
+Options for inpainting:
 
+* draw a mask yourself in the User Interface editor
+
+* erase a part of the picture in an external editor and upload a transparent picture. Any even slightly transparent areas will become part of the mask. Be aware that [some editors](https://docs.krita.org/en/reference_manual/layers_and_masks/split_alpha.html#how-to-save-a-png-texture-and-keep-color-values-in-fully-transparent-areas) save completely transparent areas as black by default.
+
+* change mode (to the bottom right of the picture) to "Upload mask" and choose a separate black and white image for the mask (white=inpaint).
 
 **INPAINT SKETCH (4TH IMG2IMG TAB)**
 
