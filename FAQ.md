@@ -75,7 +75,7 @@ Once complete, the latent image representation is decoded by the decoder part of
 
 * U-Net
 * CLIP
-* ControlNet (COMING SOON)
+* ControlNet 
 
 ## Where Generated Images Are Stored
 * Generated Images are stored by default in your Google Drive in My Drive > sd > stable-diffusion > outputs > txt2img-images
@@ -169,6 +169,15 @@ A backward pass ([backpropagation](https://developers.google.com/machine-learnin
 
 ### Fundamentals
 The number of [examples](https://developers.google.com/machine-learning/glossary/#example) in a [batch](https://developers.google.com/machine-learning/glossary/#batch). For instance, if the batch size is 100, then the model processes 100 examples per [iteration](https://developers.google.com/machine-learning/glossary/#iteration).
+
+## What is underfitting? 🤖
+Underfitting occurs when a model is not able to make accurate predictions based on training data and hence, doesn’t have the capacity to generalize well on new data. Another case of underfitting is when a model is not able to learn enough from training data, making it difficult to capture the dominating trend (the model is unable to create a mapping between the input and the target variable).
+Machine learning models with underfitting tend to have poor performance both in training and testing sets (like the child who learned only addition and was not able to solve problems related to other basic arithmetic operations both from his math problem book and during the math exam).
+
+
+## What is overfitting? 🤖
+A model is considered overfitting when it does extremely well on training data but fails to perform on the same level on the validation data (like the child who memorized every math problem in the problem book and would struggle when facing problems from anywhere else). An overfitting model fails to generalize well, as it learns the noise and patterns of the training data to the point where it negatively impacts the performance of the model on new data. If the model is overfitting, even a slight change in the output data will cause the model to change significantly. Models that are overfitting usually have low bias and high variance.
+
 
 ## What if I run out of space on my Google Drive?
 If you run out of space on your Google Drive here are your options:
