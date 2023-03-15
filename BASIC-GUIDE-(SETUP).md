@@ -64,7 +64,8 @@ Skip this cell if you are loading a previous session that contains a trained mod
 ## 6. (run the cell) INSTALL DEPENDENCIES 4.
 
 ## 7. (run the cell) INSTALL ControlNet Extension.
-Select an module from the dropdown menu. You have the option to install **ALL** ControlNet modules.
+Select an module from the dropdown menu. You have the option to install **ALL** ControlNet modules. If you run out of space on you Google Drive you can delete modules to clear space (ControlNet modules stored MyDrive > sd > stable-diffusion-webui > extensions on your Google Drive).
+
 
 <img width="1341" alt="Screenshot 2023-03-15 at 7 38 39 AM" src="https://user-images.githubusercontent.com/121518935/225300629-880b013e-5618-49d4-98c2-1c35fed2c181.png">
 
@@ -269,10 +270,12 @@ At this point you're pretty much there you should have your trained model loaded
 
 NOTE: THE LINK TO THE USER INTERFACE MAY BE DIFFERENT FOR EACH SESSION. 
 
+**The USER INTERFACE should look like this:**
+
 <img width="744" alt="Screenshot 2023-03-15 at 7 55 22 AM" src="https://user-images.githubusercontent.com/121518935/225301987-fcb9285d-8aaf-4368-98cd-69ba1a55e439.png">
 
 
 ## 12. CLEAR FREE SPACE ON YOUR GOOGLE DRIVE (OPTIONAL).
-Here you can delete Sessions you no longer want on your Google Drive.
+When you're finished generating images you can run this cell and delete Sessions you no longer want on your Google Drive to clear space. If you delete your trained model you will have to start over the training again if you want to generate images (or used another trained model).
 
 
