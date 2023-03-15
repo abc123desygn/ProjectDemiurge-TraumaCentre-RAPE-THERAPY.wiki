@@ -1,6 +1,12 @@
 # TIPS ON TUNING HYPERPARAMETERS
 
+
+<img width="1342" alt="Screenshot 2023-03-15 at 7 51 06 AM" src="https://user-images.githubusercontent.com/121518935/225454606-8f6d287d-b6ad-4b40-9439-a3eb5bebfd4d.png">
+
+
 **NOTE: THIS GUIDE IS SAFE FOR WORK (SFW). IT CONTAINS NO ADULT CONTENT.**
+
+Step 10 is where you tune hyperparameters before training (if needed). This article serves as a guide to tuning hyperparameters if the default hyperparameter values don't work well.
 
 In experiments to analyze the effect of different settings in ProjectDemiurge (including TraumaCentre). This post presents our findings and some tips to improve your results when fine-tuning the A.I.
 
