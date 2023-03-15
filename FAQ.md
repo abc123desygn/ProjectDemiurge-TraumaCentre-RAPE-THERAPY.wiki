@@ -154,7 +154,7 @@ Therefore, a single epoch requires 20 iterations:
 1 epoch = (N/batch size) = (1,000 / 50) = 20 iterations
 
 
-## What is an Iteration
+## What is an Iteration?
 
 ### Fundamentals
 
@@ -165,12 +165,17 @@ When training a [neural network](https://developers.google.com/machine-learning/
 A forward pass to evaluate loss on a single batch.
 A backward pass ([backpropagation](https://developers.google.com/machine-learning/glossary/#backpropagation)) to adjust the model's parameters based on the loss and the learning rate.
 
-## What is the batch size
+## What is the batch size?
 
 ### Fundamentals
 The number of [examples](https://developers.google.com/machine-learning/glossary/#example) in a [batch](https://developers.google.com/machine-learning/glossary/#batch). For instance, if the batch size is 100, then the model processes 100 examples per [iteration](https://developers.google.com/machine-learning/glossary/#iteration).
 
+## What if I run out of space on my Google Drive?
+If you run out of space on your Google Drive here are your options:
 
+1) Use another Google Drive
+2) Delete unwanted sessions (Step 12).
+3) Delete ControlNet modules. ControlNet is installed on your Google Drive but can be (re)installed and updated when you run the notebook again. 
 
 ***
 
