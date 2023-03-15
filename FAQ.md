@@ -174,8 +174,9 @@ The number of [examples](https://developers.google.com/machine-learning/glossary
 If you run out of space on your Google Drive here are your options:
 
 1) Use another Google Drive
-2) Delete unwanted sessions (Step 12).
-3) Delete ControlNet modules. ControlNet is installed on your Google Drive but can be (re)installed and updated when you run the notebook again. 
+2) Delete unwanted sessions (Step 12). You will no longer be able to generate images from the trained model from that training session.
+3) Delete ControlNet extensions folder. ControlNet is installed on your Google Drive but can be (re)installed and updated when you run the notebook again. "**MyDrive > sd > stable-diffusion-webui > extensions**" on your Google Drive in the folder "**sd-webui-controlnet**". Installing all ControlNet modules takes up about 5 GB (out of 15 GB) on your Google Drive.
+4. Purchase more storage space on your Google Drive [HERE](https://one.google.com/storage?i=m&utm_source=drive&utm_medium=web&utm_campaign=g1_widget_normal#upgrade).
 
 ***
 
