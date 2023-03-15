@@ -188,7 +188,7 @@ If you run out of space on your Google Drive here are your options:
 4. Purchase more storage space for your Google Drive [HERE](https://one.google.com/storage?i=m&utm_source=drive&utm_medium=web&utm_campaign=g1_widget_normal#upgrade).
 
 
-## Can you train the A.I to recognize objects or animals instead of people?
+## Can you train the A.I to recognize objects or animals instead of just people?
 YES! This makes ProjectDemiurge ideal for advertising.
 
 ***
