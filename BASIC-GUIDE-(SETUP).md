@@ -17,14 +17,15 @@ NOTE: FOR THIS WIKI THE SUBJECT USED TO TRAIN THE A.I WILL BE SHREK.
 # STEPS TO USING TRAUMA CENTER:
 
 ### A) BASIC GUIDE: 
-* STEPS 1-5 SHOULD RUN NO PROBLEM. YOU DON'T HAVE TO DO ANYTHING BUT RUN THE CELL. **(STRAIGHTFORWARD)**
-* IN STEP 6 YOU RUN THE CELL AFTER YOU ENTER A SESSION NAME OR PROVIDE A SESSION LINK. **(STRAIGHTFORWARD)**
-* IN STEP 7A YOU UPLOAD PICTURES OF THE SUBJECT. 7B AND 7C ARE OPTIONAL **(STRAIGHTFORWARD)**
-* **CELL 8 IS THE ONLY CELL THAT MIGHT TAKE SOME WORK (THOUGH I TRY TO PROVIDE THE BEST DEFAULT VALUES FOR THE AVERAGE PHOTO). SEE SECTION ON TUNING HYPERPARAMETERS.**
+* STEPS 1-6 SHOULD RUN NO PROBLEM. YOU DON'T HAVE TO DO ANYTHING BUT RUN THE CELL. **(STRAIGHTFORWARD)**
+* STEP 7 SELECT WHICH ControlNet module you want to install. You have the option to install all modules. **(STRAIGHTFORWARD)**
+* IN STEP 8 YOU RUN THE CELL AFTER YOU ENTER A SESSION NAME OR PROVIDE A SESSION LINK. **(STRAIGHTFORWARD)**
+* IN STEP 9A YOU UPLOAD PICTURES OF THE SUBJECT. 7B AND 7C ARE OPTIONAL **(STRAIGHTFORWARD)**
+* **CELL 10 IS THE ONLY CELL THAT MIGHT TAKE SOME WORK (THOUGH I TRY TO PROVIDE THE BEST DEFAULT VALUES FOR THE AVERAGE PHOTO). SEE SECTION ON TUNING HYPERPARAMETERS.**
 
-* STEPS 9: RUN THE CELL AND CLICK THE LINK. **(STRAIGHTFORWARD)**
+* STEPS 11: RUN THE CELL AND CLICK THE LINK. THIS STEP LAUNCHES THE USER INTERFACE **(STRAIGHTFORWARD)**
 
-* STEP 10: RUN THE CELL AND REMOVE ANY UNWANTED SESSIONS. **(STRAIGHTFORWARD)**.
+* STEP 12: RUN THE CELL AND REMOVE ANY UNWANTED SESSIONS. **(STRAIGHTFORWARD)**.
 
 ### B) IN DEPTH GUIDE: 
 
@@ -32,9 +33,10 @@ NOTE: FOR THIS WIKI THE SUBJECT USED TO TRAIN THE A.I WILL BE SHREK.
 
 Running this cell will generate the instructions if they aren't already printed. This is an optional cell.
 
-<img width="1243" alt="Screenshot 2023-03-03 at 9 36 48 PM" src="https://user-images.githubusercontent.com/121518935/222868823-9f40ea94-c5ff-4ea5-baad-f7cf603a638f.png">
 
 
+
+<img width="1341" alt="Screenshot 2023-03-15 at 7 33 35 AM" src="https://user-images.githubusercontent.com/121518935/225297311-e4643962-3002-4cd7-a684-ec69c6eb0cc7.png">
 
 
 
@@ -42,7 +44,8 @@ Running this cell will generate the instructions if they aren't already printed.
 You will be asked to sign in with your Google account. YOUR GOOGLE DRIVE WILL BE USED TO STORE THE IMAGES YOU UPLOAD AS WELL AS THE FILE THAT WILL BE USED TO GENERATE IMAGES OF THE SUBJECT. AFTER TRAINING THE A.I ON A SUBJECT YOU CAN SAVE THIS FILE TO DO FURTHER TRAINING OR TO GENERATE MORE IMAGES. TO LOAD A PREVIOUS SESSION ENTER THE SESSION NAME IN THE CREATE/LOAD SESSION CELL.
 
 
-<img width="1246" alt="Screenshot 2023-03-03 at 9 37 10 PM" src="https://user-images.githubusercontent.com/121518935/222868893-14acbe60-54d3-433f-bb74-4d24f9ce2fb6.png">
+
+<img width="1340" alt="Screenshot 2023-03-15 at 7 37 12 AM" src="https://user-images.githubusercontent.com/121518935/225297952-7279162a-cd45-47ac-a634-ede1e8aa97c1.png">
 
 
 After signing in you will be returned to the notebook where we can start running our next cells.
@@ -53,12 +56,20 @@ After gdrive mounting you will run the Dependencies cell
 ## 3. (run the cell) INSTALL DEPENDENCIES 2.
 Skip this cell if you are loading a previous session that contains a trained model. If you want to load a previous a session enter the session name in the next cell (CREATE/LOAD SESSION).
 
-## 4. (run the cell) CONVERSION.
-
-## 5. (run the cell) INSTALL DEPENDENCIES 3.
+## 4. (run the cell) INSTALL DEPENDENCIES 3.
 
 
-## 6. CREATE/LOAD SESSION
+## 5. (run the cell) Conversion.
+
+## 6. (run the cell) INSTALL DEPENDENCIES 4.
+
+## 7. (run the cell) INSTALL ControlNet Extension.
+Select an module from the dropdown menu. You have the option to install **ALL** ControlNet modules.
+
+<img width="1341" alt="Screenshot 2023-03-15 at 7 38 39 AM" src="https://user-images.githubusercontent.com/121518935/225300629-880b013e-5618-49d4-98c2-1c35fed2c181.png">
+
+
+## 8. CREATE/LOAD SESSION
 Time to create a session, the session name (**Session_Name**) can be anything you want as you only use it to load previously trained models to retrain/use. If you use a previous **Session_Name** that session will be loaded. If you use a new **Session_Name** a new session will be created.  I usually just name it the same as my **instance token**. If you use **Session_Name** leave **Session_Link_optional** blank and vice versa. Use **Session_Link_optional** only if you want to use a Session stored on a Google Drive that isn't the Google Drive connected to the runtime in **step 1**. Run the cell after you input the session name.
 
 
@@ -67,8 +78,9 @@ Important: Don’t use spaces in the session name. Instead, use _ or -.
 
 **EXAMPLE 1**
 
+<img width="1342" alt="Screenshot 2023-03-15 at 7 50 00 AM" src="https://user-images.githubusercontent.com/121518935/225300849-45913d68-a09c-4676-9793-b6e64da01405.png">
 
-<img width="1242" alt="Screenshot 2023-03-03 at 9 43 46 PM" src="https://user-images.githubusercontent.com/121518935/222869063-6d2cb022-ebc0-4348-b0f4-0d2aa9fbe572.png">
+
 
 
 **EXAMPLE 2**
@@ -77,7 +89,7 @@ Important: Don’t use spaces in the session name. Instead, use _ or -.
 
 
 
-## 7. UPLOAD IMAGES
+## 9. UPLOAD IMAGES
 
 ### A) UPLOAD INSTANCE IMAGES
 
@@ -180,9 +192,9 @@ The filename doesn’t matter for concept images or the resolution. All that mat
 
 Now you start over with the same instance images, but this time you add 200 concept images of different cars in different places, you set the text_encoder_concept_steps to 1500 steps, and now the text encoder receives more information about the token “car” and able to put it in different situations. At inference you will get relatively diverse situations for the car whilst keeping the same characteristics of the trained car.
 
-## 8. TRAINING A.I TO RECOGNIZE SUJECT
+## 10. TRAINING A.I TO RECOGNIZE SUJECT
 
-<img width="1244" alt="Screenshot 2023-03-03 at 9 38 25 PM" src="https://user-images.githubusercontent.com/121518935/222869150-0ca2404c-1d72-4d6b-b77e-469beaa3c66a.png">
+<img width="1342" alt="Screenshot 2023-03-15 at 7 51 06 AM" src="https://user-images.githubusercontent.com/121518935/225301198-ecdcce9e-919f-42a3-aba1-e0580d138fbf.png">
 
 
 **IN THIS STEP YOU NEED TO TUNE HYPERPARAMETERS. SEE THE CRASH COURSE (TUTORIAL) ON TUNING HYPERPARAMETERS FOR MORE DETAILS.**
@@ -229,7 +241,7 @@ Once all your settings are in hit the play button and wait for the training to c
 
 Once completed it will convert into a ckpt that can be found in your gdrive under fast-dreambooth/Sessions/shrk but we don't need to go there.
 
-## 9. LAUNCH USER INTERFACE (TO GENERATE IMAGES).
+## 11. LAUNCH USER INTERFACE (TO GENERATE IMAGES).
 In the next cell "Test the trained model" you have the option to load a previous session by naming it or load a custom ckpt from a gdrive directory but if you just finished a training session it will default load that newly trained model so no need to mess with those settings.
 
 We have a few options:
@@ -257,7 +269,10 @@ At this point you're pretty much there you should have your trained model loaded
 
 NOTE: THE LINK TO THE USER INTERFACE MAY BE DIFFERENT FOR EACH SESSION. 
 
-## 10. CLEAR FREE SPACE ON YOUR GOOGLE DRIVE (OPTIONAL).
+<img width="744" alt="Screenshot 2023-03-15 at 7 55 22 AM" src="https://user-images.githubusercontent.com/121518935/225301987-fcb9285d-8aaf-4368-98cd-69ba1a55e439.png">
+
+
+## 12. CLEAR FREE SPACE ON YOUR GOOGLE DRIVE (OPTIONAL).
 Here you can delete Sessions you no longer want on your Google Drive.
 
 
