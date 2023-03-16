@@ -1,5 +1,16 @@
 # TIPS ON TUNING HYPERPARAMETERS
 
+**Hyperparameters** in this notebook are the values that you can change in the training step (see image below). The default values should work fine but if they don't you need to change some of the values before running the training step (This is called TUNING **HYPERPARAMETERS**). If you need to tune **Hyperparameters** the main **Hyperparameters** that you need to focus on are:
+
+* **U-Net Training steps** 🤖
+* **U-Net Learning rate** 🤖
+* **Text encoder Training steps** 🤖
+* **Text encoder Learning rate** 🤖
+
+The rest of the Hyperparameters should be okay.
+
+**NOTE: The number of training images used also affect training results.**
+
 
 <img width="1342" alt="Screenshot 2023-03-15 at 7 51 06 AM" src="https://user-images.githubusercontent.com/121518935/225454606-8f6d287d-b6ad-4b40-9439-a3eb5bebfd4d.png">
 
