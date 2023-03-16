@@ -1,6 +1,6 @@
 # TIPS ON TUNING HYPERPARAMETERS
 
-**Hyperparameters** in this notebook are the values that you can change in the training step (see image below). The default values should work fine but if they don't you need to change some of the values before running the training step (This is called TUNING **HYPERPARAMETERS**). You need to tune hyperparameters if subject generated in the images don't look like the subject in real life. If you need to tune **Hyperparameters** the main **Hyperparameters** that you need to focus on are:
+**Hyperparameters** in this notebook are the values that you can change in the training step (see image below). The default values should work fine (for a training set of 10 images) but if they don't you need to change some of the values before running the training step (This is called **HYPERPARAMETER** TUNING). You need to tune hyperparameters if subject generated in the images don't look like the subject in real life. If you need to tune **Hyperparameters** the main **Hyperparameters** that you need to focus on are:
 
 * **U-Net Training steps** 🤖
 * **U-Net Learning rate** 🤖
